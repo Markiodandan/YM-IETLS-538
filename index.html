@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fefcf6">
+<title>壹名教育 · 雅思阅读538同义词消消乐</title>
+<style>
+/* ============ 品牌变量（esther-design-system） ============ */
+:root {
+  --blue: #2B7FD8;
+  --blue-deep: #1E5BA8;
+  --yellow: #F4D758;
+  --yellow-deep: #c9a52c;
+  --red: #E84A5F;
+  --cream: #fefcf6;
+  --cream-dark: #faf6eb;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+  --card: #ffffff;
+  --border: rgba(26,26,46,.08);
+  --ok: #2d6a4f;
+  --font-serif: "Fraunces", "Georgia", "Times New Roman", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ============ 通用布局 ============ */
+.app-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.2rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+}
+
+.label-caps {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.serif { font-family: var(--font-serif); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.pill--blue { background: rgba(43,127,216,.1); color: var(--blue); }
+.pill--yellow { background: rgba(244,215,88,.28); color: #8a6d00; }
+.pill--red { background: rgba(232,74,95,.1); color: var(--red); }
+.pill--gray { background: rgba(26,26,46,.06); color: var(--ink-faint); }
+.pill--ok { background: rgba(45,106,79,.1); color: var(--ok); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn--blue { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(43,127,216,.28); }
+.btn--blue:hover { background: var(--blue-deep); }
+.btn--yellow { background: var(--yellow); color: var(--ink); }
+.btn--yellow:hover { background: #ecd447; }
+.btn--ghost { background: var(--card); border: 1.5px solid var(--border); color: var(--ink-light); }
+.btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+/* ============ 首页 ============ */
+.home-hero {
+  padding: clamp(24px, 4vw, 48px) 0 clamp(28px, 4vw, 44px);
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::after {
+  content: "538";
+  position: absolute;
+  right: -0.06em;
+  top: -0.24em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(6rem, 24vw, 13rem);
+  line-height: 1;
+  color: rgba(43,127,216,.07);
+  pointer-events: none;
+}
+.home-hero .label-caps { position: relative; }
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.brand-mark {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+  color: var(--ink);
+  background: linear-gradient(180deg, transparent 62%, rgba(244,215,88,.55) 62%);
+  padding: 0 5px;
+  letter-spacing: 0.06em;
+}
+.home-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 7vw, 3.6rem);
+  line-height: 1.15;
+  margin: 10px 0 12px;
+  position: relative;
+}
+.home-hero h1 .hl {
+  background: linear-gradient(180deg, transparent 62%, rgba(244,215,88,.55) 62%);
+  padding: 0 2px;
+}
+.home-hero p {
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  max-width: 520px;
+  position: relative;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  position: relative;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px 18px;
+  box-shadow: 0 2px 10px rgba(26,26,46,.05);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.stat-card b {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--blue);
+}
+.stat-card span { font-size: 0.78rem; color: var(--ink-faint); }
+
+.chapter-card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(26,26,46,.07);
+  padding: clamp(20px, 3vw, 32px);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background: var(--yellow);
+}
+.chapter-card-inner { padding-left: calc(40px + clamp(14px, 2vw, 22px)); }
+.chapter-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.chapter-card h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+  font-weight: 900;
+}
+.chapter-card p { font-size: 0.85rem; color: var(--ink-light); margin-bottom: 14px; }
+
+.progress-track {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(26,26,46,.07);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--blue);
+  transition: width .4s ease;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+.level-list { display: flex; flex-direction: column; gap: 12px; }
+.chapter-block { margin-bottom: 34px; }
+.chapter-block .chapter-card { margin-bottom: 16px; }
+.chapter-block .chapter-card h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); }
+.chapter-block .level-list { gap: 10px; }
+.level-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 12px rgba(26,26,46,.05);
+  transition: transform .18s ease, box-shadow .18s ease;
+  text-align: left;
+  width: 100%;
+}
+.level-card:hover:not(.locked) { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(26,26,46,.1); }
+.level-card.locked { opacity: .58; }
+.level-num {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.1rem;
+  background: rgba(43,127,216,.1);
+  color: var(--blue);
+}
+.level-card:nth-child(3n+2) .level-num { background: rgba(244,215,88,.3); color: #8a6d00; }
+.level-card:nth-child(3n) .level-num { background: rgba(232,74,95,.1); color: var(--red); }
+.level-card.locked .level-num { background: rgba(26,26,46,.06); color: var(--ink-faint); }
+.level-info { flex: 1; min-width: 0; }
+.level-info h3 { font-size: 0.98rem; font-weight: 700; }
+.level-info p { font-size: 0.76rem; color: var(--ink-faint); margin-top: 2px; }
+.level-stars {
+  display: flex;
+  gap: 3px;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+.star { color: rgba(26,26,46,.14); }
+.star.on { color: var(--yellow-deep); text-shadow: 0 0 6px rgba(244,215,88,.5); }
+.level-lock { font-size: 1.05rem; color: var(--ink-faint); padding: 0 4px; }
+
+.home-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.home-footer {
+  margin-top: 46px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--blue);
+}
+.footer-line {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.result-brand {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+.result-brand b {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  color: var(--blue);
+}
+
+.wrongbook-card {
+  margin-top: 18px;
+  background: var(--card);
+  border: 2px dashed rgba(43,127,216,.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.wrongbook-card .wb-num {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--red);
+}
+.wrongbook-card .wb-info { flex: 1; min-width: 140px; }
+.wrongbook-card .wb-info h4 { font-size: 0.95rem; font-weight: 700; }
+.wrongbook-card .wb-info p { font-size: 0.76rem; color: var(--ink-faint); }
+
+/* ============ 对局页 ============ */
+.play-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--ink-light);
+  flex: 0 0 auto;
+}
+.icon-btn:active { transform: scale(.94); }
+.play-title { flex: 1; min-width: 0; }
+.play-title h2 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.play-title p { font-size: 0.72rem; color: var(--ink-faint); }
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.hud-item {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 14px;
+  box-shadow: 0 2px 10px rgba(26,26,46,.05);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+.hud-item b {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.hud-item.timer b { color: var(--blue); font-variant-numeric: tabular-nums; }
+.hud-item.timer.danger b { color: var(--red); }
+.hud-item.combo b { color: var(--yellow-deep); }
+.hud-spacer { flex: 1; }
+
+.game-hint {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: 14px;
+  min-height: 88px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(26,26,46,.07);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, opacity .3s ease;
+  border: 2px solid transparent;
+}
+.card:active { transform: scale(.96); }
+.card .word {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.card .word--long { font-size: 0.86rem; }
+.card .zh {
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+.card .side-tag {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: rgba(43,127,216,.55);
+  font-weight: 700;
+}
+.card .hub-badge {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8a6d00;
+  background: rgba(244,215,88,.28);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.card.selected {
+  border-color: var(--blue);
+  box-shadow: 0 4px 18px rgba(43,127,216,.25);
+  transform: translateY(-2px);
+}
+.card.glow {
+  border-color: var(--yellow);
+  background: #fffdf2;
+  box-shadow: 0 0 0 4px rgba(244,215,88,.35), 0 4px 18px rgba(244,215,88,.3);
+}
+.card.matched {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(.2) rotate(var(--rot, 6deg));
+  transition: transform .42s cubic-bezier(.45, 0, .55, 1), opacity .34s ease;
+  border-color: transparent;
+  box-shadow: none;
+  z-index: 5;
+}
+.card.wrong {
+  border-color: var(--red);
+  background: #fff6f7;
+  animation: card-shake .36s ease;
+}
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.toast {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  z-index: 60;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(26,26,46,.18);
+  padding: 16px 18px;
+  transform: translateY(140%);
+  opacity: 0;
+  transition: transform .32s cubic-bezier(.16,1,.3,1), opacity .32s ease;
+  pointer-events: none;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+/* ============ 消除特效 ============ */
+.board.pop { animation: board-pop .2s ease-out; }
+@keyframes board-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+.match-ring {
+  position: fixed;
+  z-index: 85;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--yellow);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ring-out .5s ease-out forwards;
+}
+@keyframes ring-out {
+  from { transform: scale(.3); opacity: .95; }
+  to { transform: scale(7.5); opacity: 0; }
+}
+
+.float-score {
+  position: fixed;
+  z-index: 86;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--blue);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .8), 0 0 12px rgba(255, 255, 255, .6);
+  animation: float-up .9s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+.float-score.combo {
+  color: var(--red);
+  font-size: 1.55rem;
+}
+@keyframes float-up {
+  0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; }
+  18% { transform: translate(-50%, -62%) scale(1.18); opacity: 1; }
+  100% { transform: translate(-50%, -150%) scale(1); opacity: 0; }
+}
+.toast-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.toast-head .tw {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--blue);
+}
+.toast-head .tz { font-size: 0.85rem; color: var(--ink-light); }
+.toast .syns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.syn-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(244,215,88,.25);
+  color: #7a6400;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.toast .toast-note {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--red);
+  font-weight: 600;
+}
+.toast-hintline {
+  margin-top: 8px;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  text-align: right;
+}
+
+.mini-tip {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-24px);
+  z-index: 70;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(26,26,46,.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .24s cubic-bezier(.16,1,.3,1), opacity .24s ease;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-tip.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* 粒子层 */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particle-fly .7s ease-out forwards;
+}
+@keyframes particle-fly {
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 0deg)) scale(0); opacity: 0; }
+}
+
+/* ============ 结算页 ============ */
+.result-card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 8px 36px rgba(26,26,46,.09);
+  padding: clamp(26px, 5vw, 44px);
+  max-width: 560px;
+  margin: clamp(20px, 6vh, 60px) auto 0;
+  text-align: center;
+}
+.result-card .label-caps { display: block; margin-bottom: 6px; }
+.result-card h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  font-weight: 900;
+}
+.result-card .result-sub { font-size: 0.85rem; color: var(--ink-light); margin: 6px 0 18px; }
+.big-stars { font-size: clamp(2.4rem, 8vw, 3.4rem); letter-spacing: 0.12em; margin-bottom: 20px; }
+.big-stars .star { font-size: 0.6em; vertical-align: middle; }
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.result-stat {
+  background: var(--cream-dark);
+  border-radius: 12px;
+  padding: 12px 8px;
+}
+.result-stat b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.result-stat span { font-size: 0.7rem; color: var(--ink-faint); }
+.wrong-list {
+  text-align: left;
+  background: #fff6f7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.wrong-list h4 { font-size: 0.82rem; color: var(--red); margin-bottom: 8px; }
+.wrong-list .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wrong-chip {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--red);
+  background: #fff;
+  border-radius: 14px;
+  padding: 3px 10px;
+  box-shadow: 0 1px 4px rgba(26,26,46,.06);
+}
+.result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ============ 弹窗（错题本） ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(26,26,46,.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.modal-overlay.active { display: flex; }
+.modal-sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 78vh;
+  background: var(--cream);
+  border-radius: 20px 20px 0 0;
+  padding: 22px 20px calc(env(safe-area-inset-bottom, 0px) + 22px);
+  overflow-y: auto;
+  animation: sheet-up .28s cubic-bezier(.16,1,.3,1);
+}
+@keyframes sheet-up {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.modal-head h3 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 900; }
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--ink-light);
+}
+.modal-list { display: flex; flex-direction: column; gap: 8px; }
+.modal-item {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal-item b { font-family: var(--font-serif); font-size: 0.98rem; flex: 0 0 auto; }
+.modal-item span { font-size: 0.76rem; color: var(--ink-light); flex: 1; }
+.modal-item .syn-chip { flex: 0 0 auto; }
+.modal-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+.modal-actions { margin-top: 16px; display: flex; justify-content: center; }
+
+/* ============ 响应式 ============ */
+@media (min-width: 700px) {
+  .board { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px; }
+  .card { min-height: 110px; padding: 16px 14px; }
+  .card .word { font-size: 1.18rem; }
+  .card .word--long { font-size: 0.95rem; }
+  .card .zh { font-size: 0.78rem; }
+  .toast { left: 24px; right: 24px; }
+  .modal-overlay { align-items: center; padding: 20px; }
+  .modal-sheet { border-radius: 20px; padding: 28px; }
+}
+
+@media (min-width: 1024px) {
+  .board { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+  .card { min-height: 124px; }
+  .card .word { font-size: 1.3rem; }
+}
+
+@media (max-width: 420px) {
+  .board { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; }
+  .card { min-height: 80px; padding: 10px 8px; }
+  .card .word { font-size: 0.98rem; }
+  .card .word--long { font-size: 0.8rem; }
+  .hud-item { padding: 7px 10px; font-size: 0.74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- ===== 首页：章节与关卡 ===== -->
+  <section id="screen-home" class="screen active" data-screen-label="home">
+    <div class="home-hero">
+      <div class="brand-row"><span class="brand-mark">壹名教育</span></div>
+      <span class="label-caps">IELTS READING · 538 考点词</span>
+      <h1>同义词<span class="hl">消消乐</span></h1>
+      <p>点击两张互为同义词的词卡完成配对消除。每消一组，真题同义替换方式自动帮你记一遍。</p>
+      <div class="stat-row">
+        <div class="stat-card"><b id="stat-stars">0</b><span>总星数</span></div>
+        <div class="stat-card"><b id="stat-done">0</b><span>已通关</span></div>
+        <div class="stat-card"><b id="stat-words">0</b><span>词卡累计</span></div>
+      </div>
+    </div>
+
+    <div id="chapters"></div>
+
+    <div class="wrongbook-card" id="wrongbook-card" style="display:none">
+      <div class="wb-num" id="wb-count">0</div>
+      <div class="wb-info">
+        <h4>我的错题本</h4>
+        <p>配对失误或超时的考点词会自动收录</p>
+      </div>
+      <button class="btn btn--ghost" id="btn-wrongbook">查看 &amp; 复习</button>
+    </div>
+
+    <div class="home-actions">
+      <button class="btn btn--ghost" id="btn-reset">重置进度</button>
+      <button class="btn btn--ghost" id="btn-sound">音效：开</button>
+    </div>
+
+    <footer class="home-footer">
+      <span class="footer-brand">壹名教育</span>
+      <span class="footer-line">雅思阅读 538 考点词 · 同义词消消乐</span>
+    </footer>
+  </section>
+
+  <!-- ===== 对局页 ===== -->
+  <section id="screen-play" class="screen" data-screen-label="play">
+    <header class="play-header">
+      <button class="icon-btn" id="btn-back" aria-label="返回关卡">←</button>
+      <div class="play-title">
+        <h2 id="play-level-name">第1关</h2>
+        <p id="play-level-sub">高频起点</p>
+      </div>
+      <button class="icon-btn" id="btn-sound-play" aria-label="音效开关">♪</button>
+    </header>
+
+    <div class="hud">
+      <div class="hud-item timer" id="hud-timer"><span>⏱</span><b id="timer-text">01:40</b></div>
+      <div class="hud-item"><span>剩</span><b id="pairs-left">6</b><span>组</span></div>
+      <div class="hud-item combo"><span>连击</span><b id="combo-num">0</b><span id="combo-mul">×1</span></div>
+      <div class="hud-spacer"></div>
+      <button class="btn btn--ghost" id="btn-hint" style="min-height:38px;padding:8px 16px;font-size:0.82rem">提示 ×2</button>
+    </div>
+
+    <p class="game-hint">点击两张互为同义词的词卡即可消除；连击有加成，失误会扣 3 秒。</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- ===== 结算页 ===== -->
+  <section id="screen-result" class="screen" data-screen-label="result">
+    <div class="result-card">
+      <span class="label-caps" id="result-caps">LEVEL CLEAR</span>
+      <h2 id="result-title">通关！</h2>
+      <p class="result-sub" id="result-sub">用时 45 秒，全对通关</p>
+      <div class="big-stars" id="result-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="result-stats">
+        <div class="result-stat"><b id="result-time">--</b><span>用时</span></div>
+        <div class="result-stat"><b id="result-acc">--</b><span>正确率</span></div>
+        <div class="result-stat"><b id="result-combo">--</b><span>最高连击</span></div>
+      </div>
+      <div class="wrong-list" id="result-wrong" style="display:none">
+        <h4>本关错词（已加入错题本）</h4>
+        <div class="chips" id="result-wrong-chips"></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn--ghost" id="btn-retry">再来一次</button>
+        <button class="btn btn--blue" id="btn-next">下一关</button>
+      </div>
+      <div class="result-brand"><b>壹名教育</b> · 雅思阅读考点词系列</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 错题本弹窗 ===== -->
+<div class="modal-overlay" id="modal-wrong">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>错题本</h3>
+      <button class="modal-close" id="btn-close-wrong" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-list" id="wrong-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn--blue" id="btn-review-wrong">用错词再练一关</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-head">
+    <span class="tw" id="toast-word"></span>
+    <span class="tz" id="toast-zh"></span>
+  </div>
+  <div class="syns" id="toast-syns"></div>
+  <div class="toast-note" id="toast-note"></div>
+  <div class="toast-hintline">同义替换即雅思阅读真题命题方式 · 点击关闭</div>
+</div>
+
+<div class="fx-layer" id="fx-layer"></div>
+<div class="mini-tip" id="mini-tip"></div>
+
+<script>/* ============================================================
+   数据：雅思阅读538考点词（第1-3章）
+   WORDS / LEVELS 由构建脚本注入（{"resemble":{"zh":"v.像，与……相似","note":"","syns":["like","look like","be similar to"]},"recognize":{"zh":"v.认出，识别；承认","note":"","syns":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend","understand","know"]},"adjust":{"zh":"v.调整，使适合","note":"","syns":["change","modify","shift","alter"]},"approach":{"zh":"n.方法","note":"","syns":["method","way"]},"fundamental":{"zh":"adj.基本的，基础的","note":"","syns":["rudimentary","preliminary","basic"]},"rely on":{"zh":"依靠，依赖","note":"","syns":["depend on"]},"domestic":{"zh":"adj.家庭的；国内的","note":"","syns":["home","local","national"]},"measure":{"zh":"v.测量","note":"","syns":["calculate","assess","evaluate"]},"trait":{"zh":"n.特性，特征","note":"","syns":["characteristic","feature","property"]},"coin":{"zh":"v.创造","note":"","syns":["first used","invent"]},"artificial":{"zh":"adj.人造的，仿造的","note":"","syns":["synthetic","man-made"]},"prompt":{"zh":"v.促进，激起","note":"","syns":["initiate","immediately"]},"exchange":{"zh":"v.交换","note":"","syns":["share","apply A to B"]},"underlie":{"zh":"v.成为……基础","note":"","syns":["based on","ground","root"]},"ignore":{"zh":"v.忽视，不顾","note":"","syns":["neglect","overlook","underestimate"]},"fertiliser":{"zh":"n.化肥，肥料","note":"","syns":["chemical","toxic","unnatural"]},"that":{"zh":"pron.那；那个","note":"指代是雅思阅读的重要考点","syns":["this","it","they","those","these","such"]},"and":{"zh":"conj.和，而且","note":"并列结构是雅思阅读的重要考点","syns":["or","as well as","both…and","not only…but also…","other than","in addition","besides","on the one hand…on the other hand…","neither…nor…"]},"rather than":{"zh":"而非，不是","note":"转折结构是雅思阅读的重要考点","syns":["but","yet","however","whereas","nonetheless","nevertheless","although","notwithstanding","though","instead"]},"thanks to":{"zh":"由于，幸亏","note":"因果关系是雅思阅读重要考点","syns":["stem from","derive","owing to","due to","according to","because of","on account of","as a result of","leading to","because","since","for","in that","as","therefore","hence"]},"diversity":{"zh":"n.多样性，差异","syns":["variety","difference"],"note":""},"detect":{"zh":"v.查明，发现","syns":["find","look for","seek","search"],"note":""},"isolate":{"zh":"v.使隔离，使孤立","syns":["inaccessible"],"note":""},"avoid":{"zh":"v.避免","syns":["escape","evitable"],"note":""},"budget":{"zh":"n.预算","syns":["fund","financial"],"note":""},"adapt to":{"zh":"使适应","syns":["fit","suit"],"note":""},"alternative":{"zh":"adj.供替代的，供选择的n.替代品","syns":["substitute"],"note":""},"compensate":{"zh":"n.补偿，赔偿","syns":["make up","offset"],"note":""},"component":{"zh":"n.成分，要素","syns":["proportion"],"note":""},"military":{"zh":"adj.军事的","syns":["weapon","army"],"note":""},"criteria":{"zh":"n.标准","syns":["standard"],"note":""},"curriculum":{"zh":"n.课程","syns":["syllabus","course of study"],"note":""},"feasible":{"zh":"adj.可行的","syns":["realistic","viable"],"note":""},"constrain":{"zh":"v.束缚，限制","syns":["stop","control"],"note":""},"deficiency":{"zh":"n.缺陷，缺点","syns":["shortage","defect","weakness"],"note":""},"supplement":{"zh":"v.补充","syns":["provision"],"note":""},"distinguish":{"zh":"v.区别，辨别","syns":["separate","differentiate"],"note":""},"analyze":{"zh":"v.分析，解释","syns":["examine","diagnose"],"note":""},"emphasize":{"zh":"v.强调，着重","syns":["focus on","stress"],"note":""},"enormous":{"zh":"adj.庞大的巨大的，","syns":["massive","large"],"note":""},"imitate":{"zh":"v.模仿","syns":["mimic","copy"],"note":""},"impair":{"zh":"v.削弱，减少","syns":["damage","diminish","decrease"],"note":""},"hinder":{"zh":"v.阻碍","syns":["impede","prevent","deter","obstacle"],"note":""},"legitimate":{"zh":"adj.合法的","syns":["legal"],"note":""},"limitation":{"zh":"n.限制","syns":["restriction"],"note":""},"convention":{"zh":"n.手法；习俗","syns":["method","tradition"],"note":""},"demanding":{"zh":"adj.苛求的","syns":["troublesome"],"note":""},"determine":{"zh":"v.决定","syns":["decide"],"note":""},"accelerate":{"zh":"v.加速，促进；强调","syns":["speed up"],"note":""},"ancient":{"zh":"adj.古代的;古老的","syns":["aged","old"],"note":""},"beneficial":{"zh":"adj.有益的","syns":["helpful","advantageous","wholesome"],"note":""},"chronic":{"zh":"adj.慢性的，长期性的","syns":["lasting"],"note":""},"conscious":{"zh":"adj.有意识的，神志清醒的","syns":["aware","knowing"],"note":""},"minimize":{"zh":"v.最小化，使……减少到最少","syns":["reduce","lessen"],"note":""},"immunity":{"zh":"n.免疫力","syns":["resistance"],"note":""},"imperative":{"zh":"adj.必要的，紧急的","syns":["compelling","necessary","urgent"],"note":""},"secrete":{"zh":"v.分泌","syns":["discharge","exude"],"note":""},"exaggerate":{"zh":"v.夸大，夸张","syns":["overstate"],"note":""},"transmit":{"zh":"v.传达，传输","syns":["pass","send","transfer"],"note":""},"extinct":{"zh":"v.灭绝","syns":["die out","lost"],"note":""},"exclusive":{"zh":"adj.独有的；排外的；专一的","syns":["only"],"note":""},"guarantee":{"zh":"v.保证，担保","syns":["assure"],"note":""},"inherit":{"zh":"v.继承","syns":["receive"],"note":""},"witness":{"zh":"n.见证，证据；目击者","syns":["view","see"],"note":""},"magnetic":{"zh":"adj.有磁性的","syns":["attractive"],"note":""},"loss":{"zh":"n.减少；亏损；失败；遗失的","syns":["waste","gone"],"note":""},"option":{"zh":"n.选择","syns":["choice"],"note":""},"prefer to":{"zh":"更喜欢","syns":["rather"],"note":""},"priority":{"zh":"n.优先权","syns":["preference","preferential"],"note":""},"primary":{"zh":"adj.主要的","syns":["principle","main"],"note":""},"principle":{"zh":"n.原理","syns":["rule"],"note":""},"potential":{"zh":"n.潜能adj.潜在的","syns":["possibility"],"note":""},"quantity":{"zh":"n.量，数量","syns":["number"],"note":""},"settle":{"zh":"v.解决；定居，稳定","syns":["fix","figure out"],"note":""},"sophisticate":{"zh":"v.使复杂","syns":["complicate"],"note":""},"specific":{"zh":"adj.明确的；特殊的","syns":["detailed","particular"],"note":""},"survive":{"zh":"v.存活，幸存","syns":["remain"],"note":""},"swift":{"zh":"adj.迅速的，敏捷的，立刻的","syns":["quick","rapid"],"note":""},"unexpectedly":{"zh":"adv.出乎意料的","syns":["surprising"],"note":""},"surrounding":{"zh":"n.环境","syns":["setting","environment"],"note":""},"attempt":{"zh":"n.试图，尝试","syns":["try","test"],"note":""},"expertise":{"zh":"n.专门技术","syns":["knowledge","skill"],"note":""},"faculty":{"zh":"n.能力，才能；全体教员","syns":["ability"],"note":""},"donate":{"zh":"v.捐赠","syns":["contribute"],"note":""},"dynamics":{"zh":"n.动力学","syns":["energy","force","move"],"note":""},"incentive":{"zh":"n.刺激,鼓励;动机","syns":["motive","stimulus"],"note":""},"mortality":{"zh":"n.死亡率","syns":["death"],"note":""},"peripheral":{"zh":"adj.外围的，次要的","syns":["unimportant","minor"],"note":""},"vicinity":{"zh":"n.邻近，附近","syns":["neighbourhood","nearby"],"note":""},"threaten":{"zh":"v.威胁，危及","syns":["endanger","jeopardize","risk","hazard"],"note":""},"practice":{"zh":"n.实行；练习","syns":["method","exercise"],"note":""},"bacteria":{"zh":"n.细菌","syns":["virus","germ","microbe"],"note":""},"be subject to":{"zh":"受…...支配","syns":["face"],"note":""},"be liable to":{"zh":"易于……","syns":["potential"],"note":""},"innate":{"zh":"adj.天生的；内在的，直觉的","syns":["built-in","inborn"],"note":""},"pattern":{"zh":"n.模式","syns":["formation"],"note":""},"therapy":{"zh":"n.治疗，理疗","syns":["treatment"],"note":""},"original":{"zh":"adj.原始的,最初的","syns":["initial","first"],"note":""},"confidential":{"zh":"adj.机密的,秘密的","syns":["undisclosed","secret","hidden"],"note":""},"cognitive":{"zh":"adj.认知的","syns":["mental"],"note":""},"comply with":{"zh":"照做，遵守","syns":["obey"],"note":""},"consult":{"zh":"v.查阅,商量,请教,咨询","syns":["ask for advice"],"note":""},"superior":{"zh":"adj..上级的;优秀的","syns":["higher","upper"],"note":""},"co-operation":{"zh":"n.合作，协作","syns":["support","work together"],"note":""},"co-ordinate":{"zh":"v.使……协调","syns":["organize","harmonize"],"note":""},"differ":{"zh":"v.使……相异；使……不同","syns":["vary"],"note":""},"cue":{"zh":"n.线索","syns":["hint","clue"],"note":""},"signal":{"zh":"n.信号","syns":["symbol","mark","sign"],"note":""},"abandon":{"zh":"v.放弃，遗弃","syns":["quit","give up","forsake","derelict"],"note":""},"halt":{"zh":"n.停止","syns":["stop","quit"],"note":""},"fragile":{"zh":"adj.脆弱的","syns":["vulnerable"],"note":""},"retain":{"zh":"v.记住","syns":["maintain"],"note":""},"vanish":{"zh":"n.消失，绝迹","syns":["disappear"],"note":""},"delivery":{"zh":"n.递送","syns":["send"],"note":""},"erode":{"zh":"v.侵蚀","syns":["rust","damage"],"note":""},"induce":{"zh":"v.引起，引诱","syns":["cause","lead to"],"note":""},"stable":{"zh":"adj.稳定的","syns":["constant","unchanged"],"note":""},"integrate":{"zh":"v.使……成整体","syns":["combine","whole"],"note":""},"equal":{"zh":"adj.平等的;相等的；胜任的","syns":["fair","even"],"note":""},"grant":{"zh":"v.拨款；授予","syns":["offer"],"note":""},"accumulate":{"zh":"v.积累，积聚","syns":["gather"],"note":""},"addictive":{"zh":"adj.上瘾的","syns":["habit"],"note":""},"adversity":{"zh":"n.逆境，不幸","syns":["trouble"],"note":""},"aggression":{"zh":"n.侵犯，侵害","syns":["attack"],"note":""},"agreeable":{"zh":"adj.令人愉快的；合适的；和蔼可亲的","syns":["pleasant"],"note":""},"aid":{"zh":"n.援助，帮助","syns":["help"],"note":""},"allergic":{"zh":"adj.过敏的；对……极讨厌的","syns":["irritate"],"note":""},"altitude":{"zh":"n.高度，海拔","syns":["height"],"note":""},"application":{"zh":"n.应用","syns":["utilization"],"note":""},"approve":{"zh":"v.批准","syns":["agree"],"note":""},"array":{"zh":"n.排列，大批","syns":["order"],"note":""},"assign":{"zh":"v.分配，指派","syns":["allocate"],"note":""},"association":{"zh":"n.协会，联盟；联系","syns":["union"],"note":""},"attitude":{"zh":"n.看法，态度","syns":["opinion"],"note":""},"authority":{"zh":"n.当局，权威","syns":["government"],"note":""},"be consistent with":{"zh":"与……一致","syns":["compatible"],"note":""},"bear":{"zh":"v.承担；忍受","syns":["tolerate"],"note":""},"blight":{"zh":"v.损害；枯萎","syns":["destroy"],"note":""},"boundary":{"zh":"n.边界；底线","syns":["barrier"],"note":""},"bungle":{"zh":"v.搞糟，拙劣地工作","syns":["mishandle"],"note":""},"burden":{"zh":"n.负担","syns":["load"],"note":""},"calamity":{"zh":"n.灾难","syns":["disaster"],"note":""},"capacity":{"zh":"n.容量","syns":["volume"],"note":""},"catastrophic":{"zh":"adj.灾难的","syns":["disastrous"],"note":""},"cater":{"zh":"v.迎合；满足需求","syns":["serve"],"note":""},"certify":{"zh":"v.证明,保证","syns":["verify"],"note":""},"civic":{"zh":"adj.市民的","syns":["municipal"],"note":""},"comment":{"zh":"n.评论；意见v.评论","syns":["remark"],"note":""},"commitment":{"zh":"n.承诺，许诺，义务；致力","syns":["engagement"],"note":""},"communal":{"zh":"adj.公共的，公社的","syns":["public"],"note":""},"commute":{"zh":"v.通勤；用……交换","syns":["travel"],"note":""},"compare":{"zh":"v.与……相比较","syns":["contrast"],"note":""},"conceal":{"zh":"v.隐藏；隐瞒","syns":["hide"],"note":""},"concentrate":{"zh":"v.专心于；集中","syns":["focus"],"note":""},"concur":{"zh":"v.同意","syns":["agree"],"note":""},"confer":{"zh":"v.授予，给予","syns":["grant"],"note":""},"conflict":{"zh":"n.冲突，矛盾","syns":["unharmonious"],"note":""},"confuse":{"zh":"v.使混乱，使迷惑","syns":["puzzle"],"note":""},"conservative":{"zh":"adj.保守的","syns":["traditional"],"note":""},"considerable":{"zh":"adj.相当大的，重要的","syns":["significant"],"note":""},"contingent":{"zh":"adj.因情况而异的","syns":["uncertain"],"note":""},"controversial":{"zh":"adj.有争论的","syns":["disputable"],"note":""},"correlation":{"zh":"n.相关，关联","syns":["link"],"note":""},"courtship":{"zh":"n.求爱（时期）","syns":["mate"],"note":""},"crash":{"zh":"n.碰撞","syns":["collapse"],"note":""},"credibility":{"zh":"n.可信性","syns":["reliance"],"note":""},"criminal":{"zh":"n.罪犯，犯人","syns":["conviction"],"note":""},"crisis":{"zh":"n.危机","syns":["risk"],"note":""},"criticism":{"zh":"n.评论","syns":["condemn"],"note":""},"curb":{"zh":"v.限制，抑制","syns":["restrict"],"note":""},"damp":{"zh":"adj.潮湿的","syns":["wet"],"note":""},"dazzle":{"zh":"v.使目眩；使……眼花","syns":["flash"],"note":""},"deadline":{"zh":"n.最后期限","syns":["limit"],"note":""},"delay":{"zh":"n.延期，耽搁","syns":["postpone"],"note":""},"democratic":{"zh":"adj.民主的","syns":["republic"],"note":""},"demographic":{"zh":"adj.人口统计学的；人口学","syns":["population statistic"],"note":""},"dental":{"zh":"adj.牙科的，牙齿的","syns":["teeth"],"note":""},"depression":{"zh":"n.抑郁，沮丧","syns":["frustration"],"note":""},"designate":{"zh":"n.指定；指派，标出","syns":["appoint"],"note":""},"detain":{"zh":"v.留住","syns":["hold"],"note":""},"devastate":{"zh":"v.毁坏，毁灭","syns":["wreck"],"note":""},"disclose":{"zh":"v.公开；揭露","syns":["expose"],"note":""},"disparate":{"zh":"adj.不同的","syns":["different"],"note":""},"display":{"zh":"n.显示","syns":["show"],"note":""},"disrupt":{"zh":"v.破坏","syns":["destroy"],"note":""},"distract":{"zh":"v.转移，分心","syns":["divert"],"note":""},"distribute":{"zh":"v.分配，分发","syns":["spread"],"note":""},"documentation":{"zh":"n.文件；文献","syns":["record"],"note":""},"domain":{"zh":"n.领域","syns":["field"],"note":""},"dominant":{"zh":"adj.占优势的，占支配地位的","syns":["overbearing"],"note":""},"dramatic":{"zh":"adj.戏剧化的；激动人心的，引人注意的","syns":["striking"],"note":""},"drought":{"zh":"n.干旱","syns":["dry"],"note":""},"durable":{"zh":"adj.持久的","syns":["lasting"],"note":""},"eco-friendly":{"zh":"adj.生态有好的，环保的","syns":["environmentally-friendly"],"note":""},"elaborate":{"zh":"v.详细阐述，详细叙述","syns":["illustrate"],"note":""},"elderly":{"zh":"adj.高龄的","syns":["aged"],"note":""},"eliminate":{"zh":"v.消除，排除","syns":["dispose"],"note":""},"elusive":{"zh":"adj.难懂的，难捉摸的；行踪隐秘的","syns":["hard"],"note":""},"encyclopaedia":{"zh":"n.百科全书","syns":["entire range of knowledge"],"note":""},"entrepreneur":{"zh":"n.企业家","syns":["boss"],"note":""},"equator":{"zh":"n.赤道","syns":["geography"],"note":""},"erratically":{"zh":"adv.不定的，无视规律地","syns":["unpredictably"],"note":""},"established":{"zh":"adj.确定的；已制定的，已建立的","syns":["built"],"note":""},"estate":{"zh":"n.房地产","syns":["property"],"note":""},"ethical":{"zh":"adj.道德的","syns":["moral"],"note":""},"eventually":{"zh":"adv.最后，终于","syns":["finally"],"note":""},"evidence":{"zh":"n.迹象；证据","syns":["proof"],"note":""},"evolve":{"zh":"v.进化，发展；逐渐形成","syns":["develop"],"note":""},"exhausted":{"zh":"adj.疲惫的，耗尽的","syns":["fatigue"],"note":""},"experiment":{"zh":"n.试验，试验","syns":["test"],"note":""},"exceptional":{"zh":"adj.异常的，特别出色的","syns":["extreme","utmost"],"note":""},"explicit":{"zh":"adj.明确的","syns":["clear"],"note":""},"exploit":{"zh":"v.开发，利用","syns":["use"],"note":""},"extend":{"zh":"v.扩展，延伸，推广","syns":["expand"],"note":""},"extract":{"zh":"n.摘录v.提取","syns":["quotation"],"note":""},"famine":{"zh":"n.饥荒","syns":["hunger"],"note":""},"finite":{"zh":"adj.有限的","syns":["limited"],"note":""},"fitness":{"zh":"n.健康的","syns":["health"],"note":""},"foe":{"zh":"n.敌人，危害物","syns":["enemy"],"note":""},"format":{"zh":"n.格式","syns":["structure"],"note":""},"fragment":{"zh":"n.碎片","syns":["piece"],"note":""},"freeze":{"zh":"n.冰冻，冻结","syns":["chill"],"note":""},"fulfill":{"zh":"v.满足，实现","syns":["execute"],"note":""},"gene":{"zh":"n.基因","syns":["factor"],"note":""},"gifted":{"zh":"adj.有天赋的，有才华的","syns":["talented"],"note":""},"graphic":{"zh":"adj.形象的；图解的","syns":["picture"],"note":""},"habitat":{"zh":"n.栖息地，住所","syns":["residence"],"note":""},"harbor":{"zh":"v.怀有n.海港","syns":["hold"],"note":""},"hardship":{"zh":"n.困苦；苦难","syns":["difficult"],"note":""},"harsh":{"zh":"adj.艰难的；严酷的","syns":["rough"],"note":""},"hypothesis":{"zh":"n.假设","syns":["assumption"],"note":""},"impact":{"zh":"n.影响","syns":["influence"],"note":""},"impressive":{"zh":"adj.感人的；给人深刻印象的","syns":["touching"],"note":""},"in accordance with":{"zh":"依照；与……一致","syns":["conform"],"note":""},"inaccurate":{"zh":"adj.错误的","syns":["incorrect"],"note":""},"inactive":{"zh":"adj.不活跃的，不活动的","syns":["passive"],"note":""},"inappropriate":{"zh":"adj.不适当的","syns":["hard"],"note":""},"indulge":{"zh":"v.沉溺（于）","syns":["spoil"],"note":""},"infest":{"zh":"v.侵害；寄生于","syns":["plague"],"note":""},"installment":{"zh":"n.安装；分期付款","syns":["payment on its completion"],"note":""},"intelligence":{"zh":"n.智力","syns":["mind"],"note":""},"intense":{"zh":"adj.强烈的；紧张的；热情的","syns":["strong"],"note":""},"interaction":{"zh":"n.相互作用，交流互动","syns":["social activities"],"note":""},"interference":{"zh":"n.干涉","syns":["interdependence"],"note":""},"interior":{"zh":"n.内部adj.内部的","syns":["inner"],"note":""},"interrupt":{"zh":"v.中断","syns":["stop"],"note":""},"introverted":{"zh":"adj.内向的，含蓄的","syns":["shyness"],"note":""},"involve":{"zh":"v.包含，牵涉","syns":["associate"],"note":""},"keen":{"zh":"adj.热切的；强迫的，强烈的","syns":["strong"],"note":""},"label":{"zh":"v.打上标签","syns":["display"],"note":""},"lack":{"zh":"v.缺乏；不足","syns":["shortage"],"note":""},"landscape":{"zh":"n.风景","syns":["scene"],"note":""},"likelihood":{"zh":"n.可能性","syns":["chance"],"note":""},"limb":{"zh":"n.四肢","syns":["arm or leg"],"note":""},"linguistic":{"zh":"adj.语言(学)的","syns":["language"],"note":""},"log":{"zh":"v.记录n.原木","syns":["record"],"note":""},"look-in":{"zh":"n.成功的机会","syns":["opportunity","chance"],"note":""},"lopsided":{"zh":"adj.不平衡的","syns":["uneven"],"note":""},"mainly":{"zh":"adv.主要的，大体的","syns":["primarily"],"note":""},"malfunction":{"zh":"v.发生故障;不起作用","syns":["breakdown"],"note":""},"mammal":{"zh":"n.哺乳动物","syns":["creature"],"note":""},"manage to do":{"zh":"设法完成某事","syns":["success"],"note":""},"manifest":{"zh":"v.出现，表现","syns":["obvious"],"note":""},"manufacture":{"zh":"n.生产","syns":["produce"],"note":""},"marine":{"zh":"adj.海产的；航海的；海运的","syns":["sea"],"note":""},"mate":{"zh":"n.配偶","syns":["spouse"],"note":""},"mechanism":{"zh":"n.机制，原理","syns":["method"],"note":""},"mental":{"zh":"adj.精神的，心理的","syns":["intelligent"],"note":""},"mercury":{"zh":"n.汞，水银","syns":["liquid metal"],"note":""},"meteorological":{"zh":"adj.气象学的","syns":["weather"],"note":""},"migrate":{"zh":"v.转移,迁移","syns":["move"],"note":""},"moisture":{"zh":"n.水分，湿度","syns":["humidity"],"note":""},"monitor":{"zh":"v.监控","syns":["surveillance"],"note":""},"motif":{"zh":"n.主题；图形","syns":["theme"],"note":""},"mould":{"zh":"v.模压，塑造；塑造成","syns":["form"],"note":""},"native":{"zh":"adj.本国的，土著的；天然的；天赋的","syns":["original"],"note":""},"nocturnal":{"zh":"adj.夜间的,夜间发生的","syns":["night"],"note":""},"norm":{"zh":"n.规范","syns":["regulation"],"note":""},"notoriety":{"zh":"n.名声","syns":["famous"],"note":""},"objective":{"zh":"n.目标，目的adj.客观的","syns":["goal"],"note":""},"obligation":{"zh":"n.义务","syns":["responsibility"],"note":""},"obscure":{"zh":"v.掩盖，使模糊不清","syns":["hide"],"note":""},"obtain":{"zh":"v.获得","syns":["get"],"note":""},"odd":{"zh":"adj.古怪的","syns":["strange"],"note":""},"odour":{"zh":"n.气味","syns":["smell"],"note":""},"offensive":{"zh":"adj.冒犯的，无礼的","syns":["hostile"],"note":""},"official":{"zh":"n.官员adj.官方的","syns":["authority"],"note":""},"optimum":{"zh":"n.最佳效果adj.最适宜的","syns":["best"],"note":""},"ordinary":{"zh":"adj.普通的；平凡的；平常的","syns":["common"],"note":""},"organ":{"zh":"n.器官；机构","syns":["a part of a body"],"note":""},"out of the question":{"zh":"不可能","syns":["impossible"],"note":""},"overcome":{"zh":"v.克服","syns":["defeat"],"note":""},"overtake":{"zh":"v.赶上","syns":["surpass"],"note":""},"paralyse":{"zh":"v.使……麻痹；使……瘫痪","syns":["cannot move"],"note":""},"paramount":{"zh":"adj.最重要的，主要的","syns":["principal"],"note":""},"participate":{"zh":"v.参加","syns":["join"],"note":""},"patient":{"zh":"adj.有耐性的，能容忍的n.病人；患者","syns":["repetitive"],"note":""},"peak":{"zh":"n.最高峰，顶点v.使……达到顶峰","syns":["top"],"note":""},"permit":{"zh":"n.许可证，执照v.许可","syns":["allow"],"note":""},"persuade":{"zh":"v.说服，劝说","syns":["influence"],"note":""},"pessimistic":{"zh":"adj.悲观的","syns":["negative"],"note":""},"phase":{"zh":"n.阶段","syns":["process"],"note":""},"physical":{"zh":"adj.身体上的；物质的","syns":["body"],"note":""},"plagiarise":{"zh":"v.抄袭","syns":["copy"],"note":""},"plenty of":{"zh":"大量的","syns":["many"],"note":""},"plot":{"zh":"v.密谋","syns":["plan"],"note":""},"pose":{"zh":"v.提出，造成，形成","syns":["cause"],"note":""},"portable":{"zh":"adj.可携带的","syns":["conveyable"],"note":""},"poverty":{"zh":"n.贫穷","syns":["poor"],"note":""},"praise":{"zh":"n.赞扬","syns":["commend"],"note":""},"predict":{"zh":"v.预测，预知","syns":["expect"],"note":""},"pressing":{"zh":"adj.迫切的","syns":["urgent"],"note":""},"private":{"zh":"adj.私人的；私有的；私下的","syns":["personal"],"note":""},"prohibit":{"zh":"v.禁止的","syns":["not allowed"],"note":""},"prolong":{"zh":"v.拉长，延长","syns":["extend"],"note":""},"promote":{"zh":"v.促进，推销","syns":["improve"],"note":""},"prosper":{"zh":"v.使成功，使繁荣","syns":["success"],"note":""},"purify":{"zh":"v.净化","syns":["clean"],"note":""},"qualify":{"zh":"v.取得资格","syns":["fulfill"],"note":""},"radical":{"zh":"adj.彻底的，根本的","syns":["utmost"],"note":""},"range":{"zh":"n.范围；幅度","syns":["scope"],"note":""},"rare":{"zh":"adj.稀有的","syns":["unusual"],"note":""},"rate":{"zh":"n.等级v.评估","syns":["rank","measure"],"note":""},"react":{"zh":"v.反应","syns":["respond"],"note":""},"recreation":{"zh":"n.娱乐，消遣","syns":["entertainment"],"note":""},"reduction":{"zh":"n.下降，减少","syns":["decrease"],"note":""},"refer to":{"zh":"指(的是)，涉及，提及","syns":["talk about"],"note":""},"rehearsal":{"zh":"n.排演；预演；练习","syns":["preparation"],"note":""},"reject":{"zh":"v.拒绝，排斥，丢弃","syns":["exclude"],"note":""},"relevant":{"zh":"adj.相关的","syns":["relative"],"note":""},"religious":{"zh":"adj.宗教的；虔诚的","syns":["sacred"],"note":""},"reluctant":{"zh":"adj.不情愿的","syns":["unwilling"],"note":""},"reproduce":{"zh":"v.繁殖","syns":["breed"],"note":""},"responsible":{"zh":"adj.负责的，可靠的；有责任的","syns":["liable"],"note":""},"revision":{"zh":"n.修正","syns":["editing"],"note":""},"revive":{"zh":"v.使复苏，恢复","syns":["renaissance"],"note":""},"ruin":{"zh":"v.毁灭","syns":["destroy"],"note":""},"scenic":{"zh":"adj.风景优美的","syns":["beautiful"],"note":""},"shade":{"zh":"n.遮阳；阴影","syns":["shelter"],"note":""},"skepticism":{"zh":"n.怀疑","syns":["doubt"],"note":""},"soar":{"zh":"v.激增","syns":["increase"],"note":""},"solely":{"zh":"adv.唯一地","syns":["alone"],"note":""},"solicitor":{"zh":"n.律师","syns":["lawyer"],"note":""},"steer":{"zh":"v.控制，引导","syns":["manage"],"note":""},"stimulate":{"zh":"v.刺激，激励","syns":["motivate"],"note":""},"stride":{"zh":"n.进展","syns":["progress"],"note":""},"succumb":{"zh":"vi.屈服","syns":["yield"],"note":""},"subdivide":{"zh":"v.把……细分","syns":["break down"],"note":""},"subtle":{"zh":"adj.微妙的","syns":["delicate"],"note":""},"substance":{"zh":"n.物质；实质","syns":["matter"],"note":""},"sufficiency":{"zh":"n.足量，充足","syns":["enough"],"note":""},"supersede":{"zh":"v.取代，代替","syns":["replace"],"note":""},"suppress":{"zh":"v.抑制，隐瞒","syns":["hold"],"note":""},"supremacy":{"zh":"n.至高无上，很高的地位","syns":["priority"],"note":""},"suspicious":{"zh":"adj.可疑的","syns":["odd"],"note":""},"sustainable":{"zh":"adj.可持续的","syns":["long-term"],"note":""},"symptom":{"zh":"n.症状，征兆","syns":["sign"],"note":""},"tension":{"zh":"n.紧张，不安","syns":["upset"],"note":""},"term":{"zh":"n.术语","syns":["word"],"note":""},"throughout":{"zh":"adv.自始至终，到处；全部","syns":["anywhere"],"note":""},"toll":{"zh":"n.通行费v.征收","syns":["charge"],"note":""},"trace":{"zh":"n.追溯；痕迹","syns":["track"],"note":""},"transcend":{"zh":"v.胜过，超越","syns":["excel"],"note":""},"transit":{"zh":"n.运输；经过v.运送","syns":["send"],"note":""},"tremendous":{"zh":"adj.巨大的，惊人的","syns":["vast"],"note":""},"trigger":{"zh":"n.触发，引发，引起","syns":["begin"],"note":""},"tropical":{"zh":"adj.热带的","syns":["hot"],"note":""},"unbiased":{"zh":"adj.公正的，无偏见的","syns":["fair"],"note":""},"uniform":{"zh":"adj.始终如一的","syns":["consistent"],"note":""},"valuable":{"zh":"adj.宝贵的，有价值的","syns":["benefit"],"note":""},"versatile":{"zh":"adj.多功能","syns":["all-around"],"note":""},"view":{"zh":"v.看","syns":["overlook"],"note":""},"violent":{"zh":"adj.暴力的；猛烈的","syns":["fierce"],"note":""},"visible":{"zh":"adj.明显的，看得见的","syns":["see"],"note":""},"visual":{"zh":"adj.视觉的","syns":["image"],"note":""},"well-being":{"zh":"n.健康，康乐","syns":["health"],"note":""}} / [{"name":"第1关 · 高频词初识","time":100,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"resemble","syns":["look like"]},{"h":"recognize","syns":["identify"]},{"h":"adjust","syns":["change"]},{"h":"approach","syns":["method"]},{"h":"fundamental","syns":["basic"]},{"h":"rely on","syns":["depend on"]}]},{"name":"第2关 · 高频词初识","time":100,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"domestic","syns":["home"]},{"h":"measure","syns":["assess"]},{"h":"trait","syns":["characteristic"]},{"h":"coin","syns":["invent"]},{"h":"artificial","syns":["synthetic"]},{"h":"prompt","syns":["initiate"]}]},{"name":"第3关 · 高频词初识","time":90,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"exchange","syns":["share"]},{"h":"underlie","syns":["root"]},{"h":"ignore","syns":["neglect"]},{"h":"fertiliser","syns":["chemical"]},{"h":"that","syns":["this"]},{"h":"and","syns":["as well as"]}]},{"name":"第4关 · 高频词初识","time":90,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"rather than","syns":["but"]},{"h":"thanks to","syns":["owing to"]},{"h":"recognize","syns":["perceive"]},{"h":"adjust","syns":["shift"]},{"h":"fundamental","syns":["preliminary"]},{"h":"domestic","syns":["local"]}]},{"name":"第5关 · 巩固提升","time":80,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"resemble","syns":["be similar to"]},{"h":"measure","syns":["calculate"]},{"h":"trait","syns":["property"]},{"h":"ignore","syns":["overlook"]},{"h":"coin","syns":["first used"]}]},{"name":"第6关 · 巩固提升","time":80,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"prompt","syns":["immediately"]},{"h":"underlie","syns":["ground"]},{"h":"thanks to","syns":["due to"]},{"h":"artificial","syns":["man-made"]},{"h":"approach","syns":["way"]}]},{"name":"第7关 · 核心进阶","time":92,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"diversity","syns":["variety"]},{"h":"detect","syns":["find"]},{"h":"isolate","syns":["inaccessible"]},{"h":"avoid","syns":["escape"]},{"h":"budget","syns":["fund"]},{"h":"adapt to","syns":["fit"]},{"h":"alternative","syns":["substitute"]},{"h":"compensate","syns":["make up"]},{"h":"component","syns":["proportion"]},{"h":"military","syns":["weapon"]}]},{"name":"第8关 · 核心进阶","time":90,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"criteria","syns":["standard"]},{"h":"curriculum","syns":["syllabus"]},{"h":"feasible","syns":["realistic"]},{"h":"constrain","syns":["stop"]},{"h":"deficiency","syns":["shortage"]},{"h":"supplement","syns":["provision"]},{"h":"distinguish","syns":["separate"]},{"h":"analyze","syns":["examine"]},{"h":"emphasize","syns":["focus on"]},{"h":"enormous","syns":["massive"]}]},{"name":"第9关 · 核心进阶","time":88,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"imitate","syns":["mimic"]},{"h":"impair","syns":["damage"]},{"h":"hinder","syns":["impede"]},{"h":"legitimate","syns":["legal"]},{"h":"limitation","syns":["restriction"]},{"h":"convention","syns":["method"]},{"h":"demanding","syns":["troublesome"]},{"h":"determine","syns":["decide"]},{"h":"accelerate","syns":["speed up"]},{"h":"ancient","syns":["aged"]}]},{"name":"第10关 · 核心进阶","time":86,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"beneficial","syns":["helpful"]},{"h":"chronic","syns":["lasting"]},{"h":"conscious","syns":["aware"]},{"h":"minimize","syns":["reduce"]},{"h":"immunity","syns":["resistance"]},{"h":"imperative","syns":["compelling"]},{"h":"secrete","syns":["discharge"]},{"h":"exaggerate","syns":["overstate"]},{"h":"transmit","syns":["pass"]},{"h":"extinct","syns":["die out"]}]},{"name":"第11关 · 核心进阶","time":84,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"exclusive","syns":["only"]},{"h":"guarantee","syns":["assure"]},{"h":"inherit","syns":["receive"]},{"h":"witness","syns":["view"]},{"h":"magnetic","syns":["attractive"]},{"h":"loss","syns":["waste"]},{"h":"option","syns":["choice"]},{"h":"prefer to","syns":["rather"]},{"h":"priority","syns":["preference"]},{"h":"primary","syns":["principle"]}]},{"name":"第12关 · 核心进阶","time":82,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"principle","syns":["rule"]},{"h":"potential","syns":["possibility"]},{"h":"quantity","syns":["number"]},{"h":"settle","syns":["fix"]},{"h":"sophisticate","syns":["complicate"]},{"h":"specific","syns":["detailed"]},{"h":"survive","syns":["remain"]},{"h":"swift","syns":["quick"]},{"h":"unexpectedly","syns":["surprising"]},{"h":"surrounding","syns":["setting"]}]},{"name":"第13关 · 核心进阶","time":80,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"attempt","syns":["try"]},{"h":"expertise","syns":["knowledge"]},{"h":"faculty","syns":["ability"]},{"h":"donate","syns":["contribute"]},{"h":"dynamics","syns":["energy"]},{"h":"incentive","syns":["motive"]},{"h":"mortality","syns":["death"]},{"h":"peripheral","syns":["unimportant"]},{"h":"vicinity","syns":["neighbourhood"]},{"h":"threaten","syns":["endanger"]}]},{"name":"第14关 · 核心进阶","time":78,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"practice","syns":["method"]},{"h":"bacteria","syns":["virus"]},{"h":"be subject to","syns":["face"]},{"h":"be liable to","syns":["potential"]},{"h":"innate","syns":["built-in"]},{"h":"pattern","syns":["formation"]},{"h":"therapy","syns":["treatment"]},{"h":"original","syns":["initial"]},{"h":"confidential","syns":["undisclosed"]},{"h":"cognitive","syns":["mental"]}]},{"name":"第15关 · 核心进阶","time":76,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"comply with","syns":["obey"]},{"h":"consult","syns":["ask for advice"]},{"h":"superior","syns":["higher"]},{"h":"co-operation","syns":["support"]},{"h":"co-ordinate","syns":["organize"]},{"h":"differ","syns":["vary"]},{"h":"cue","syns":["hint"]},{"h":"signal","syns":["symbol"]},{"h":"abandon","syns":["quit"]},{"h":"halt","syns":["stop"]}]},{"name":"第16关 · 核心进阶","time":74,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"fragile","syns":["vulnerable"]},{"h":"retain","syns":["maintain"]},{"h":"vanish","syns":["disappear"]},{"h":"delivery","syns":["send"]},{"h":"erode","syns":["rust"]},{"h":"induce","syns":["cause"]},{"h":"stable","syns":["constant"]},{"h":"integrate","syns":["combine"]},{"h":"equal","syns":["fair"]},{"h":"grant","syns":["offer"]}]},{"name":"第17关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"diversity","syns":["variety","difference"]},{"h":"detect","syns":["find","look for"]},{"h":"avoid","syns":["escape","evitable"]},{"h":"budget","syns":["fund","financial"]},{"h":"adapt to","syns":["fit","suit"]},{"h":"compensate","syns":["make up","offset"]},{"h":"military","syns":["weapon","army"]},{"h":"curriculum","syns":["syllabus","course of study"]}]},{"name":"第18关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"feasible","syns":["realistic","viable"]},{"h":"constrain","syns":["stop","control"]},{"h":"deficiency","syns":["shortage","defect"]},{"h":"distinguish","syns":["separate","differentiate"]},{"h":"analyze","syns":["examine","diagnose"]},{"h":"emphasize","syns":["focus on","stress"]},{"h":"enormous","syns":["massive","large"]},{"h":"imitate","syns":["mimic","copy"]}]},{"name":"第19关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"impair","syns":["damage","diminish"]},{"h":"hinder","syns":["impede","prevent"]},{"h":"convention","syns":["method","tradition"]},{"h":"ancient","syns":["aged","old"]},{"h":"beneficial","syns":["helpful","advantageous"]},{"h":"conscious","syns":["aware","knowing"]},{"h":"minimize","syns":["reduce","lessen"]},{"h":"imperative","syns":["compelling","necessary"]}]},{"name":"第20关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"secrete","syns":["discharge","exude"]},{"h":"transmit","syns":["pass","send"]},{"h":"extinct","syns":["die out","lost"]},{"h":"witness","syns":["view","see"]},{"h":"loss","syns":["waste","gone"]},{"h":"priority","syns":["preference","preferential"]},{"h":"primary","syns":["principle","main"]},{"h":"settle","syns":["fix","figure out"]}]},{"name":"第21关 · 全词通关","time":72,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"accumulate","syns":["gather"]},{"h":"addictive","syns":["habit"]},{"h":"adversity","syns":["trouble"]},{"h":"aggression","syns":["attack"]},{"h":"agreeable","syns":["pleasant"]},{"h":"aid","syns":["help"]},{"h":"allergic","syns":["irritate"]},{"h":"altitude","syns":["height"]},{"h":"application","syns":["utilization"]},{"h":"approve","syns":["agree"]}]},{"name":"第22关 · 全词通关","time":71,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"array","syns":["order"]},{"h":"assign","syns":["allocate"]},{"h":"association","syns":["union"]},{"h":"attitude","syns":["opinion"]},{"h":"authority","syns":["government"]},{"h":"be consistent with","syns":["compatible"]},{"h":"bear","syns":["tolerate"]},{"h":"blight","syns":["destroy"]},{"h":"boundary","syns":["barrier"]},{"h":"bungle","syns":["mishandle"]}]},{"name":"第23关 · 全词通关","time":70,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"burden","syns":["load"]},{"h":"calamity","syns":["disaster"]},{"h":"capacity","syns":["volume"]},{"h":"catastrophic","syns":["disastrous"]},{"h":"cater","syns":["serve"]},{"h":"certify","syns":["verify"]},{"h":"civic","syns":["municipal"]},{"h":"comment","syns":["remark"]},{"h":"commitment","syns":["engagement"]},{"h":"communal","syns":["public"]}]},{"name":"第24关 · 全词通关","time":69,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"commute","syns":["travel"]},{"h":"compare","syns":["contrast"]},{"h":"conceal","syns":["hide"]},{"h":"concentrate","syns":["focus"]},{"h":"concur","syns":["agree"]},{"h":"confer","syns":["grant"]},{"h":"conflict","syns":["unharmonious"]},{"h":"confuse","syns":["puzzle"]},{"h":"conservative","syns":["traditional"]},{"h":"considerable","syns":["significant"]}]},{"name":"第25关 · 全词通关","time":68,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"contingent","syns":["uncertain"]},{"h":"controversial","syns":["disputable"]},{"h":"correlation","syns":["link"]},{"h":"courtship","syns":["mate"]},{"h":"crash","syns":["collapse"]},{"h":"credibility","syns":["reliance"]},{"h":"criminal","syns":["conviction"]},{"h":"crisis","syns":["risk"]},{"h":"criticism","syns":["condemn"]},{"h":"curb","syns":["restrict"]}]},{"name":"第26关 · 全词通关","time":67,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"damp","syns":["wet"]},{"h":"dazzle","syns":["flash"]},{"h":"deadline","syns":["limit"]},{"h":"delay","syns":["postpone"]},{"h":"democratic","syns":["republic"]},{"h":"demographic","syns":["population statistic"]},{"h":"dental","syns":["teeth"]},{"h":"depression","syns":["frustration"]},{"h":"designate","syns":["appoint"]},{"h":"detain","syns":["hold"]}]},{"name":"第27关 · 全词通关","time":66,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"devastate","syns":["wreck"]},{"h":"disclose","syns":["expose"]},{"h":"disparate","syns":["different"]},{"h":"display","syns":["show"]},{"h":"disrupt","syns":["destroy"]},{"h":"distract","syns":["divert"]},{"h":"distribute","syns":["spread"]},{"h":"documentation","syns":["record"]},{"h":"domain","syns":["field"]},{"h":"dominant","syns":["overbearing"]}]},{"name":"第28关 · 全词通关","time":65,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"dramatic","syns":["striking"]},{"h":"drought","syns":["dry"]},{"h":"durable","syns":["lasting"]},{"h":"eco-friendly","syns":["environmentally-friendly"]},{"h":"elaborate","syns":["illustrate"]},{"h":"elderly","syns":["aged"]},{"h":"eliminate","syns":["dispose"]},{"h":"elusive","syns":["hard"]},{"h":"encyclopaedia","syns":["entire range of knowledge"]},{"h":"entrepreneur","syns":["boss"]}]},{"name":"第29关 · 全词通关","time":64,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"equator","syns":["geography"]},{"h":"erratically","syns":["unpredictably"]},{"h":"established","syns":["built"]},{"h":"estate","syns":["property"]},{"h":"ethical","syns":["moral"]},{"h":"eventually","syns":["finally"]},{"h":"evidence","syns":["proof"]},{"h":"evolve","syns":["develop"]},{"h":"exhausted","syns":["fatigue"]},{"h":"experiment","syns":["test"]}]},{"name":"第30关 · 全词通关","time":63,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"exceptional","syns":["extreme"]},{"h":"explicit","syns":["clear"]},{"h":"exploit","syns":["use"]},{"h":"extend","syns":["expand"]},{"h":"extract","syns":["quotation"]},{"h":"famine","syns":["hunger"]},{"h":"finite","syns":["limited"]},{"h":"fitness","syns":["health"]},{"h":"foe","syns":["enemy"]},{"h":"format","syns":["structure"]}]},{"name":"第31关 · 全词通关","time":62,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"fragment","syns":["piece"]},{"h":"freeze","syns":["chill"]},{"h":"fulfill","syns":["execute"]},{"h":"gene","syns":["factor"]},{"h":"gifted","syns":["talented"]},{"h":"graphic","syns":["picture"]},{"h":"habitat","syns":["residence"]},{"h":"harbor","syns":["hold"]},{"h":"hardship","syns":["difficult"]},{"h":"harsh","syns":["rough"]}]},{"name":"第32关 · 全词通关","time":61,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"hypothesis","syns":["assumption"]},{"h":"impact","syns":["influence"]},{"h":"impressive","syns":["touching"]},{"h":"in accordance with","syns":["conform"]},{"h":"inaccurate","syns":["incorrect"]},{"h":"inactive","syns":["passive"]},{"h":"inappropriate","syns":["hard"]},{"h":"indulge","syns":["spoil"]},{"h":"infest","syns":["plague"]},{"h":"installment","syns":["payment on its completion"]}]},{"name":"第33关 · 全词通关","time":60,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"intelligence","syns":["mind"]},{"h":"intense","syns":["strong"]},{"h":"interaction","syns":["social activities"]},{"h":"interference","syns":["interdependence"]},{"h":"interior","syns":["inner"]},{"h":"interrupt","syns":["stop"]},{"h":"introverted","syns":["shyness"]},{"h":"involve","syns":["associate"]},{"h":"keen","syns":["strong"]},{"h":"label","syns":["display"]}]},{"name":"第34关 · 全词通关","time":59,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"lack","syns":["shortage"]},{"h":"landscape","syns":["scene"]},{"h":"likelihood","syns":["chance"]},{"h":"limb","syns":["arm or leg"]},{"h":"linguistic","syns":["language"]},{"h":"log","syns":["record"]},{"h":"look-in","syns":["opportunity"]},{"h":"lopsided","syns":["uneven"]},{"h":"mainly","syns":["primarily"]},{"h":"malfunction","syns":["breakdown"]}]},{"name":"第35关 · 全词通关","time":58,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"mammal","syns":["creature"]},{"h":"manage to do","syns":["success"]},{"h":"manifest","syns":["obvious"]},{"h":"manufacture","syns":["produce"]},{"h":"marine","syns":["sea"]},{"h":"mate","syns":["spouse"]},{"h":"mechanism","syns":["method"]},{"h":"mental","syns":["intelligent"]},{"h":"mercury","syns":["liquid metal"]},{"h":"meteorological","syns":["weather"]}]},{"name":"第36关 · 全词通关","time":57,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"migrate","syns":["move"]},{"h":"moisture","syns":["humidity"]},{"h":"monitor","syns":["surveillance"]},{"h":"motif","syns":["theme"]},{"h":"mould","syns":["form"]},{"h":"native","syns":["original"]},{"h":"nocturnal","syns":["night"]},{"h":"norm","syns":["regulation"]},{"h":"notoriety","syns":["famous"]},{"h":"objective","syns":["goal"]}]},{"name":"第37关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"obligation","syns":["responsibility"]},{"h":"obscure","syns":["hide"]},{"h":"obtain","syns":["get"]},{"h":"odd","syns":["strange"]},{"h":"odour","syns":["smell"]},{"h":"offensive","syns":["hostile"]},{"h":"official","syns":["authority"]},{"h":"optimum","syns":["best"]},{"h":"ordinary","syns":["common"]},{"h":"organ","syns":["a part of a body"]}]},{"name":"第38关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"out of the question","syns":["impossible"]},{"h":"overcome","syns":["defeat"]},{"h":"overtake","syns":["surpass"]},{"h":"paralyse","syns":["cannot move"]},{"h":"paramount","syns":["principal"]},{"h":"participate","syns":["join"]},{"h":"patient","syns":["repetitive"]},{"h":"peak","syns":["top"]},{"h":"permit","syns":["allow"]},{"h":"persuade","syns":["influence"]}]},{"name":"第39关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"pessimistic","syns":["negative"]},{"h":"phase","syns":["process"]},{"h":"physical","syns":["body"]},{"h":"plagiarise","syns":["copy"]},{"h":"plenty of","syns":["many"]},{"h":"plot","syns":["plan"]},{"h":"pose","syns":["cause"]},{"h":"portable","syns":["conveyable"]},{"h":"poverty","syns":["poor"]},{"h":"praise","syns":["commend"]}]},{"name":"第40关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"predict","syns":["expect"]},{"h":"pressing","syns":["urgent"]},{"h":"private","syns":["personal"]},{"h":"prohibit","syns":["not allowed"]},{"h":"prolong","syns":["extend"]},{"h":"promote","syns":["improve"]},{"h":"prosper","syns":["success"]},{"h":"purify","syns":["clean"]},{"h":"qualify","syns":["fulfill"]},{"h":"radical","syns":["utmost"]}]},{"name":"第41关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"range","syns":["scope"]},{"h":"rare","syns":["unusual"]},{"h":"rate","syns":["rank"]},{"h":"react","syns":["respond"]},{"h":"recreation","syns":["entertainment"]},{"h":"reduction","syns":["decrease"]},{"h":"refer to","syns":["talk about"]},{"h":"rehearsal","syns":["preparation"]},{"h":"reject","syns":["exclude"]},{"h":"relevant","syns":["relative"]}]},{"name":"第42关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"religious","syns":["sacred"]},{"h":"reluctant","syns":["unwilling"]},{"h":"reproduce","syns":["breed"]},{"h":"responsible","syns":["liable"]},{"h":"revision","syns":["editing"]},{"h":"revive","syns":["renaissance"]},{"h":"ruin","syns":["destroy"]},{"h":"scenic","syns":["beautiful"]},{"h":"shade","syns":["shelter"]},{"h":"skepticism","syns":["doubt"]}]},{"name":"第43关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"soar","syns":["increase"]},{"h":"solely","syns":["alone"]},{"h":"solicitor","syns":["lawyer"]},{"h":"steer","syns":["manage"]},{"h":"stimulate","syns":["motivate"]},{"h":"stride","syns":["progress"]},{"h":"succumb","syns":["yield"]},{"h":"subdivide","syns":["break down"]},{"h":"subtle","syns":["delicate"]},{"h":"substance","syns":["matter"]}]},{"name":"第44关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"sufficiency","syns":["enough"]},{"h":"supersede","syns":["replace"]},{"h":"suppress","syns":["hold"]},{"h":"supremacy","syns":["priority"]},{"h":"suspicious","syns":["odd"]},{"h":"sustainable","syns":["long-term"]},{"h":"symptom","syns":["sign"]},{"h":"tension","syns":["upset"]},{"h":"term","syns":["word"]},{"h":"throughout","syns":["anywhere"]}]},{"name":"第45关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"toll","syns":["charge"]},{"h":"trace","syns":["track"]},{"h":"transcend","syns":["excel"]},{"h":"transit","syns":["send"]},{"h":"tremendous","syns":["vast"]},{"h":"trigger","syns":["begin"]},{"h":"tropical","syns":["hot"]},{"h":"unbiased","syns":["fair"]},{"h":"uniform","syns":["consistent"]},{"h":"valuable","syns":["benefit"]}]},{"name":"第46关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"versatile","syns":["all-around"]},{"h":"view","syns":["overlook"]},{"h":"violent","syns":["fierce"]},{"h":"visible","syns":["see"]},{"h":"visual","syns":["image"]},{"h":"well-being","syns":["health"]},{"h":"objective","syns":["goal"]},{"h":"supersede","syns":["replace"]},{"h":"ethical","syns":["moral"]},{"h":"distribute","syns":["spread"]}]}]）
+   ============================================================ */
+var WORDS = {"resemble":{"zh":"v.像，与……相似","note":"","syns":["like","look like","be similar to"]},"recognize":{"zh":"v.认出，识别；承认","note":"","syns":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend","understand","know"]},"adjust":{"zh":"v.调整，使适合","note":"","syns":["change","modify","shift","alter"]},"approach":{"zh":"n.方法","note":"","syns":["method","way"]},"fundamental":{"zh":"adj.基本的，基础的","note":"","syns":["rudimentary","preliminary","basic"]},"rely on":{"zh":"依靠，依赖","note":"","syns":["depend on"]},"domestic":{"zh":"adj.家庭的；国内的","note":"","syns":["home","local","national"]},"measure":{"zh":"v.测量","note":"","syns":["calculate","assess","evaluate"]},"trait":{"zh":"n.特性，特征","note":"","syns":["characteristic","feature","property"]},"coin":{"zh":"v.创造","note":"","syns":["first used","invent"]},"artificial":{"zh":"adj.人造的，仿造的","note":"","syns":["synthetic","man-made"]},"prompt":{"zh":"v.促进，激起","note":"","syns":["initiate","immediately"]},"exchange":{"zh":"v.交换","note":"","syns":["share","apply A to B"]},"underlie":{"zh":"v.成为……基础","note":"","syns":["based on","ground","root"]},"ignore":{"zh":"v.忽视，不顾","note":"","syns":["neglect","overlook","underestimate"]},"fertiliser":{"zh":"n.化肥，肥料","note":"","syns":["chemical","toxic","unnatural"]},"that":{"zh":"pron.那；那个","note":"指代是雅思阅读的重要考点","syns":["this","it","they","those","these","such"]},"and":{"zh":"conj.和，而且","note":"并列结构是雅思阅读的重要考点","syns":["or","as well as","both…and","not only…but also…","other than","in addition","besides","on the one hand…on the other hand…","neither…nor…"]},"rather than":{"zh":"而非，不是","note":"转折结构是雅思阅读的重要考点","syns":["but","yet","however","whereas","nonetheless","nevertheless","although","notwithstanding","though","instead"]},"thanks to":{"zh":"由于，幸亏","note":"因果关系是雅思阅读重要考点","syns":["stem from","derive","owing to","due to","according to","because of","on account of","as a result of","leading to","because","since","for","in that","as","therefore","hence"]},"diversity":{"zh":"n.多样性，差异","syns":["variety","difference"],"note":""},"detect":{"zh":"v.查明，发现","syns":["find","look for","seek","search"],"note":""},"isolate":{"zh":"v.使隔离，使孤立","syns":["inaccessible"],"note":""},"avoid":{"zh":"v.避免","syns":["escape","evitable"],"note":""},"budget":{"zh":"n.预算","syns":["fund","financial"],"note":""},"adapt to":{"zh":"使适应","syns":["fit","suit"],"note":""},"alternative":{"zh":"adj.供替代的，供选择的n.替代品","syns":["substitute"],"note":""},"compensate":{"zh":"n.补偿，赔偿","syns":["make up","offset"],"note":""},"component":{"zh":"n.成分，要素","syns":["proportion"],"note":""},"military":{"zh":"adj.军事的","syns":["weapon","army"],"note":""},"criteria":{"zh":"n.标准","syns":["standard"],"note":""},"curriculum":{"zh":"n.课程","syns":["syllabus","course of study"],"note":""},"feasible":{"zh":"adj.可行的","syns":["realistic","viable"],"note":""},"constrain":{"zh":"v.束缚，限制","syns":["stop","control"],"note":""},"deficiency":{"zh":"n.缺陷，缺点","syns":["shortage","defect","weakness"],"note":""},"supplement":{"zh":"v.补充","syns":["provision"],"note":""},"distinguish":{"zh":"v.区别，辨别","syns":["separate","differentiate"],"note":""},"analyze":{"zh":"v.分析，解释","syns":["examine","diagnose"],"note":""},"emphasize":{"zh":"v.强调，着重","syns":["focus on","stress"],"note":""},"enormous":{"zh":"adj.庞大的巨大的，","syns":["massive","large"],"note":""},"imitate":{"zh":"v.模仿","syns":["mimic","copy"],"note":""},"impair":{"zh":"v.削弱，减少","syns":["damage","diminish","decrease"],"note":""},"hinder":{"zh":"v.阻碍","syns":["impede","prevent","deter","obstacle"],"note":""},"legitimate":{"zh":"adj.合法的","syns":["legal"],"note":""},"limitation":{"zh":"n.限制","syns":["restriction"],"note":""},"convention":{"zh":"n.手法；习俗","syns":["method","tradition"],"note":""},"demanding":{"zh":"adj.苛求的","syns":["troublesome"],"note":""},"determine":{"zh":"v.决定","syns":["decide"],"note":""},"accelerate":{"zh":"v.加速，促进；强调","syns":["speed up"],"note":""},"ancient":{"zh":"adj.古代的;古老的","syns":["aged","old"],"note":""},"beneficial":{"zh":"adj.有益的","syns":["helpful","advantageous","wholesome"],"note":""},"chronic":{"zh":"adj.慢性的，长期性的","syns":["lasting"],"note":""},"conscious":{"zh":"adj.有意识的，神志清醒的","syns":["aware","knowing"],"note":""},"minimize":{"zh":"v.最小化，使……减少到最少","syns":["reduce","lessen"],"note":""},"immunity":{"zh":"n.免疫力","syns":["resistance"],"note":""},"imperative":{"zh":"adj.必要的，紧急的","syns":["compelling","necessary","urgent"],"note":""},"secrete":{"zh":"v.分泌","syns":["discharge","exude"],"note":""},"exaggerate":{"zh":"v.夸大，夸张","syns":["overstate"],"note":""},"transmit":{"zh":"v.传达，传输","syns":["pass","send","transfer"],"note":""},"extinct":{"zh":"v.灭绝","syns":["die out","lost"],"note":""},"exclusive":{"zh":"adj.独有的；排外的；专一的","syns":["only"],"note":""},"guarantee":{"zh":"v.保证，担保","syns":["assure"],"note":""},"inherit":{"zh":"v.继承","syns":["receive"],"note":""},"witness":{"zh":"n.见证，证据；目击者","syns":["view","see"],"note":""},"magnetic":{"zh":"adj.有磁性的","syns":["attractive"],"note":""},"loss":{"zh":"n.减少；亏损；失败；遗失的","syns":["waste","gone"],"note":""},"option":{"zh":"n.选择","syns":["choice"],"note":""},"prefer to":{"zh":"更喜欢","syns":["rather"],"note":""},"priority":{"zh":"n.优先权","syns":["preference","preferential"],"note":""},"primary":{"zh":"adj.主要的","syns":["principle","main"],"note":""},"principle":{"zh":"n.原理","syns":["rule"],"note":""},"potential":{"zh":"n.潜能adj.潜在的","syns":["possibility"],"note":""},"quantity":{"zh":"n.量，数量","syns":["number"],"note":""},"settle":{"zh":"v.解决；定居，稳定","syns":["fix","figure out"],"note":""},"sophisticate":{"zh":"v.使复杂","syns":["complicate"],"note":""},"specific":{"zh":"adj.明确的；特殊的","syns":["detailed","particular"],"note":""},"survive":{"zh":"v.存活，幸存","syns":["remain"],"note":""},"swift":{"zh":"adj.迅速的，敏捷的，立刻的","syns":["quick","rapid"],"note":""},"unexpectedly":{"zh":"adv.出乎意料的","syns":["surprising"],"note":""},"surrounding":{"zh":"n.环境","syns":["setting","environment"],"note":""},"attempt":{"zh":"n.试图，尝试","syns":["try","test"],"note":""},"expertise":{"zh":"n.专门技术","syns":["knowledge","skill"],"note":""},"faculty":{"zh":"n.能力，才能；全体教员","syns":["ability"],"note":""},"donate":{"zh":"v.捐赠","syns":["contribute"],"note":""},"dynamics":{"zh":"n.动力学","syns":["energy","force","move"],"note":""},"incentive":{"zh":"n.刺激,鼓励;动机","syns":["motive","stimulus"],"note":""},"mortality":{"zh":"n.死亡率","syns":["death"],"note":""},"peripheral":{"zh":"adj.外围的，次要的","syns":["unimportant","minor"],"note":""},"vicinity":{"zh":"n.邻近，附近","syns":["neighbourhood","nearby"],"note":""},"threaten":{"zh":"v.威胁，危及","syns":["endanger","jeopardize","risk","hazard"],"note":""},"practice":{"zh":"n.实行；练习","syns":["method","exercise"],"note":""},"bacteria":{"zh":"n.细菌","syns":["virus","germ","microbe"],"note":""},"be subject to":{"zh":"受…...支配","syns":["face"],"note":""},"be liable to":{"zh":"易于……","syns":["potential"],"note":""},"innate":{"zh":"adj.天生的；内在的，直觉的","syns":["built-in","inborn"],"note":""},"pattern":{"zh":"n.模式","syns":["formation"],"note":""},"therapy":{"zh":"n.治疗，理疗","syns":["treatment"],"note":""},"original":{"zh":"adj.原始的,最初的","syns":["initial","first"],"note":""},"confidential":{"zh":"adj.机密的,秘密的","syns":["undisclosed","secret","hidden"],"note":""},"cognitive":{"zh":"adj.认知的","syns":["mental"],"note":""},"comply with":{"zh":"照做，遵守","syns":["obey"],"note":""},"consult":{"zh":"v.查阅,商量,请教,咨询","syns":["ask for advice"],"note":""},"superior":{"zh":"adj..上级的;优秀的","syns":["higher","upper"],"note":""},"co-operation":{"zh":"n.合作，协作","syns":["support","work together"],"note":""},"co-ordinate":{"zh":"v.使……协调","syns":["organize","harmonize"],"note":""},"differ":{"zh":"v.使……相异；使……不同","syns":["vary"],"note":""},"cue":{"zh":"n.线索","syns":["hint","clue"],"note":""},"signal":{"zh":"n.信号","syns":["symbol","mark","sign"],"note":""},"abandon":{"zh":"v.放弃，遗弃","syns":["quit","give up","forsake","derelict"],"note":""},"halt":{"zh":"n.停止","syns":["stop","quit"],"note":""},"fragile":{"zh":"adj.脆弱的","syns":["vulnerable"],"note":""},"retain":{"zh":"v.记住","syns":["maintain"],"note":""},"vanish":{"zh":"n.消失，绝迹","syns":["disappear"],"note":""},"delivery":{"zh":"n.递送","syns":["send"],"note":""},"erode":{"zh":"v.侵蚀","syns":["rust","damage"],"note":""},"induce":{"zh":"v.引起，引诱","syns":["cause","lead to"],"note":""},"stable":{"zh":"adj.稳定的","syns":["constant","unchanged"],"note":""},"integrate":{"zh":"v.使……成整体","syns":["combine","whole"],"note":""},"equal":{"zh":"adj.平等的;相等的；胜任的","syns":["fair","even"],"note":""},"grant":{"zh":"v.拨款；授予","syns":["offer"],"note":""},"accumulate":{"zh":"v.积累，积聚","syns":["gather"],"note":""},"addictive":{"zh":"adj.上瘾的","syns":["habit"],"note":""},"adversity":{"zh":"n.逆境，不幸","syns":["trouble"],"note":""},"aggression":{"zh":"n.侵犯，侵害","syns":["attack"],"note":""},"agreeable":{"zh":"adj.令人愉快的；合适的；和蔼可亲的","syns":["pleasant"],"note":""},"aid":{"zh":"n.援助，帮助","syns":["help"],"note":""},"allergic":{"zh":"adj.过敏的；对……极讨厌的","syns":["irritate"],"note":""},"altitude":{"zh":"n.高度，海拔","syns":["height"],"note":""},"application":{"zh":"n.应用","syns":["utilization"],"note":""},"approve":{"zh":"v.批准","syns":["agree"],"note":""},"array":{"zh":"n.排列，大批","syns":["order"],"note":""},"assign":{"zh":"v.分配，指派","syns":["allocate"],"note":""},"association":{"zh":"n.协会，联盟；联系","syns":["union"],"note":""},"attitude":{"zh":"n.看法，态度","syns":["opinion"],"note":""},"authority":{"zh":"n.当局，权威","syns":["government"],"note":""},"be consistent with":{"zh":"与……一致","syns":["compatible"],"note":""},"bear":{"zh":"v.承担；忍受","syns":["tolerate"],"note":""},"blight":{"zh":"v.损害；枯萎","syns":["destroy"],"note":""},"boundary":{"zh":"n.边界；底线","syns":["barrier"],"note":""},"bungle":{"zh":"v.搞糟，拙劣地工作","syns":["mishandle"],"note":""},"burden":{"zh":"n.负担","syns":["load"],"note":""},"calamity":{"zh":"n.灾难","syns":["disaster"],"note":""},"capacity":{"zh":"n.容量","syns":["volume"],"note":""},"catastrophic":{"zh":"adj.灾难的","syns":["disastrous"],"note":""},"cater":{"zh":"v.迎合；满足需求","syns":["serve"],"note":""},"certify":{"zh":"v.证明,保证","syns":["verify"],"note":""},"civic":{"zh":"adj.市民的","syns":["municipal"],"note":""},"comment":{"zh":"n.评论；意见v.评论","syns":["remark"],"note":""},"commitment":{"zh":"n.承诺，许诺，义务；致力","syns":["engagement"],"note":""},"communal":{"zh":"adj.公共的，公社的","syns":["public"],"note":""},"commute":{"zh":"v.通勤；用……交换","syns":["travel"],"note":""},"compare":{"zh":"v.与……相比较","syns":["contrast"],"note":""},"conceal":{"zh":"v.隐藏；隐瞒","syns":["hide"],"note":""},"concentrate":{"zh":"v.专心于；集中","syns":["focus"],"note":""},"concur":{"zh":"v.同意","syns":["agree"],"note":""},"confer":{"zh":"v.授予，给予","syns":["grant"],"note":""},"conflict":{"zh":"n.冲突，矛盾","syns":["unharmonious"],"note":""},"confuse":{"zh":"v.使混乱，使迷惑","syns":["puzzle"],"note":""},"conservative":{"zh":"adj.保守的","syns":["traditional"],"note":""},"considerable":{"zh":"adj.相当大的，重要的","syns":["significant"],"note":""},"contingent":{"zh":"adj.因情况而异的","syns":["uncertain"],"note":""},"controversial":{"zh":"adj.有争论的","syns":["disputable"],"note":""},"correlation":{"zh":"n.相关，关联","syns":["link"],"note":""},"courtship":{"zh":"n.求爱（时期）","syns":["mate"],"note":""},"crash":{"zh":"n.碰撞","syns":["collapse"],"note":""},"credibility":{"zh":"n.可信性","syns":["reliance"],"note":""},"criminal":{"zh":"n.罪犯，犯人","syns":["conviction"],"note":""},"crisis":{"zh":"n.危机","syns":["risk"],"note":""},"criticism":{"zh":"n.评论","syns":["condemn"],"note":""},"curb":{"zh":"v.限制，抑制","syns":["restrict"],"note":""},"damp":{"zh":"adj.潮湿的","syns":["wet"],"note":""},"dazzle":{"zh":"v.使目眩；使……眼花","syns":["flash"],"note":""},"deadline":{"zh":"n.最后期限","syns":["limit"],"note":""},"delay":{"zh":"n.延期，耽搁","syns":["postpone"],"note":""},"democratic":{"zh":"adj.民主的","syns":["republic"],"note":""},"demographic":{"zh":"adj.人口统计学的；人口学","syns":["population statistic"],"note":""},"dental":{"zh":"adj.牙科的，牙齿的","syns":["teeth"],"note":""},"depression":{"zh":"n.抑郁，沮丧","syns":["frustration"],"note":""},"designate":{"zh":"n.指定；指派，标出","syns":["appoint"],"note":""},"detain":{"zh":"v.留住","syns":["hold"],"note":""},"devastate":{"zh":"v.毁坏，毁灭","syns":["wreck"],"note":""},"disclose":{"zh":"v.公开；揭露","syns":["expose"],"note":""},"disparate":{"zh":"adj.不同的","syns":["different"],"note":""},"display":{"zh":"n.显示","syns":["show"],"note":""},"disrupt":{"zh":"v.破坏","syns":["destroy"],"note":""},"distract":{"zh":"v.转移，分心","syns":["divert"],"note":""},"distribute":{"zh":"v.分配，分发","syns":["spread"],"note":""},"documentation":{"zh":"n.文件；文献","syns":["record"],"note":""},"domain":{"zh":"n.领域","syns":["field"],"note":""},"dominant":{"zh":"adj.占优势的，占支配地位的","syns":["overbearing"],"note":""},"dramatic":{"zh":"adj.戏剧化的；激动人心的，引人注意的","syns":["striking"],"note":""},"drought":{"zh":"n.干旱","syns":["dry"],"note":""},"durable":{"zh":"adj.持久的","syns":["lasting"],"note":""},"eco-friendly":{"zh":"adj.生态有好的，环保的","syns":["environmentally-friendly"],"note":""},"elaborate":{"zh":"v.详细阐述，详细叙述","syns":["illustrate"],"note":""},"elderly":{"zh":"adj.高龄的","syns":["aged"],"note":""},"eliminate":{"zh":"v.消除，排除","syns":["dispose"],"note":""},"elusive":{"zh":"adj.难懂的，难捉摸的；行踪隐秘的","syns":["hard"],"note":""},"encyclopaedia":{"zh":"n.百科全书","syns":["entire range of knowledge"],"note":""},"entrepreneur":{"zh":"n.企业家","syns":["boss"],"note":""},"equator":{"zh":"n.赤道","syns":["geography"],"note":""},"erratically":{"zh":"adv.不定的，无视规律地","syns":["unpredictably"],"note":""},"established":{"zh":"adj.确定的；已制定的，已建立的","syns":["built"],"note":""},"estate":{"zh":"n.房地产","syns":["property"],"note":""},"ethical":{"zh":"adj.道德的","syns":["moral"],"note":""},"eventually":{"zh":"adv.最后，终于","syns":["finally"],"note":""},"evidence":{"zh":"n.迹象；证据","syns":["proof"],"note":""},"evolve":{"zh":"v.进化，发展；逐渐形成","syns":["develop"],"note":""},"exhausted":{"zh":"adj.疲惫的，耗尽的","syns":["fatigue"],"note":""},"experiment":{"zh":"n.试验，试验","syns":["test"],"note":""},"exceptional":{"zh":"adj.异常的，特别出色的","syns":["extreme","utmost"],"note":""},"explicit":{"zh":"adj.明确的","syns":["clear"],"note":""},"exploit":{"zh":"v.开发，利用","syns":["use"],"note":""},"extend":{"zh":"v.扩展，延伸，推广","syns":["expand"],"note":""},"extract":{"zh":"n.摘录v.提取","syns":["quotation"],"note":""},"famine":{"zh":"n.饥荒","syns":["hunger"],"note":""},"finite":{"zh":"adj.有限的","syns":["limited"],"note":""},"fitness":{"zh":"n.健康的","syns":["health"],"note":""},"foe":{"zh":"n.敌人，危害物","syns":["enemy"],"note":""},"format":{"zh":"n.格式","syns":["structure"],"note":""},"fragment":{"zh":"n.碎片","syns":["piece"],"note":""},"freeze":{"zh":"n.冰冻，冻结","syns":["chill"],"note":""},"fulfill":{"zh":"v.满足，实现","syns":["execute"],"note":""},"gene":{"zh":"n.基因","syns":["factor"],"note":""},"gifted":{"zh":"adj.有天赋的，有才华的","syns":["talented"],"note":""},"graphic":{"zh":"adj.形象的；图解的","syns":["picture"],"note":""},"habitat":{"zh":"n.栖息地，住所","syns":["residence"],"note":""},"harbor":{"zh":"v.怀有n.海港","syns":["hold"],"note":""},"hardship":{"zh":"n.困苦；苦难","syns":["difficult"],"note":""},"harsh":{"zh":"adj.艰难的；严酷的","syns":["rough"],"note":""},"hypothesis":{"zh":"n.假设","syns":["assumption"],"note":""},"impact":{"zh":"n.影响","syns":["influence"],"note":""},"impressive":{"zh":"adj.感人的；给人深刻印象的","syns":["touching"],"note":""},"in accordance with":{"zh":"依照；与……一致","syns":["conform"],"note":""},"inaccurate":{"zh":"adj.错误的","syns":["incorrect"],"note":""},"inactive":{"zh":"adj.不活跃的，不活动的","syns":["passive"],"note":""},"inappropriate":{"zh":"adj.不适当的","syns":["hard"],"note":""},"indulge":{"zh":"v.沉溺（于）","syns":["spoil"],"note":""},"infest":{"zh":"v.侵害；寄生于","syns":["plague"],"note":""},"installment":{"zh":"n.安装；分期付款","syns":["payment on its completion"],"note":""},"intelligence":{"zh":"n.智力","syns":["mind"],"note":""},"intense":{"zh":"adj.强烈的；紧张的；热情的","syns":["strong"],"note":""},"interaction":{"zh":"n.相互作用，交流互动","syns":["social activities"],"note":""},"interference":{"zh":"n.干涉","syns":["interdependence"],"note":""},"interior":{"zh":"n.内部adj.内部的","syns":["inner"],"note":""},"interrupt":{"zh":"v.中断","syns":["stop"],"note":""},"introverted":{"zh":"adj.内向的，含蓄的","syns":["shyness"],"note":""},"involve":{"zh":"v.包含，牵涉","syns":["associate"],"note":""},"keen":{"zh":"adj.热切的；强迫的，强烈的","syns":["strong"],"note":""},"label":{"zh":"v.打上标签","syns":["display"],"note":""},"lack":{"zh":"v.缺乏；不足","syns":["shortage"],"note":""},"landscape":{"zh":"n.风景","syns":["scene"],"note":""},"likelihood":{"zh":"n.可能性","syns":["chance"],"note":""},"limb":{"zh":"n.四肢","syns":["arm or leg"],"note":""},"linguistic":{"zh":"adj.语言(学)的","syns":["language"],"note":""},"log":{"zh":"v.记录n.原木","syns":["record"],"note":""},"look-in":{"zh":"n.成功的机会","syns":["opportunity","chance"],"note":""},"lopsided":{"zh":"adj.不平衡的","syns":["uneven"],"note":""},"mainly":{"zh":"adv.主要的，大体的","syns":["primarily"],"note":""},"malfunction":{"zh":"v.发生故障;不起作用","syns":["breakdown"],"note":""},"mammal":{"zh":"n.哺乳动物","syns":["creature"],"note":""},"manage to do":{"zh":"设法完成某事","syns":["success"],"note":""},"manifest":{"zh":"v.出现，表现","syns":["obvious"],"note":""},"manufacture":{"zh":"n.生产","syns":["produce"],"note":""},"marine":{"zh":"adj.海产的；航海的；海运的","syns":["sea"],"note":""},"mate":{"zh":"n.配偶","syns":["spouse"],"note":""},"mechanism":{"zh":"n.机制，原理","syns":["method"],"note":""},"mental":{"zh":"adj.精神的，心理的","syns":["intelligent"],"note":""},"mercury":{"zh":"n.汞，水银","syns":["liquid metal"],"note":""},"meteorological":{"zh":"adj.气象学的","syns":["weather"],"note":""},"migrate":{"zh":"v.转移,迁移","syns":["move"],"note":""},"moisture":{"zh":"n.水分，湿度","syns":["humidity"],"note":""},"monitor":{"zh":"v.监控","syns":["surveillance"],"note":""},"motif":{"zh":"n.主题；图形","syns":["theme"],"note":""},"mould":{"zh":"v.模压，塑造；塑造成","syns":["form"],"note":""},"native":{"zh":"adj.本国的，土著的；天然的；天赋的","syns":["original"],"note":""},"nocturnal":{"zh":"adj.夜间的,夜间发生的","syns":["night"],"note":""},"norm":{"zh":"n.规范","syns":["regulation"],"note":""},"notoriety":{"zh":"n.名声","syns":["famous"],"note":""},"objective":{"zh":"n.目标，目的adj.客观的","syns":["goal"],"note":""},"obligation":{"zh":"n.义务","syns":["responsibility"],"note":""},"obscure":{"zh":"v.掩盖，使模糊不清","syns":["hide"],"note":""},"obtain":{"zh":"v.获得","syns":["get"],"note":""},"odd":{"zh":"adj.古怪的","syns":["strange"],"note":""},"odour":{"zh":"n.气味","syns":["smell"],"note":""},"offensive":{"zh":"adj.冒犯的，无礼的","syns":["hostile"],"note":""},"official":{"zh":"n.官员adj.官方的","syns":["authority"],"note":""},"optimum":{"zh":"n.最佳效果adj.最适宜的","syns":["best"],"note":""},"ordinary":{"zh":"adj.普通的；平凡的；平常的","syns":["common"],"note":""},"organ":{"zh":"n.器官；机构","syns":["a part of a body"],"note":""},"out of the question":{"zh":"不可能","syns":["impossible"],"note":""},"overcome":{"zh":"v.克服","syns":["defeat"],"note":""},"overtake":{"zh":"v.赶上","syns":["surpass"],"note":""},"paralyse":{"zh":"v.使……麻痹；使……瘫痪","syns":["cannot move"],"note":""},"paramount":{"zh":"adj.最重要的，主要的","syns":["principal"],"note":""},"participate":{"zh":"v.参加","syns":["join"],"note":""},"patient":{"zh":"adj.有耐性的，能容忍的n.病人；患者","syns":["repetitive"],"note":""},"peak":{"zh":"n.最高峰，顶点v.使……达到顶峰","syns":["top"],"note":""},"permit":{"zh":"n.许可证，执照v.许可","syns":["allow"],"note":""},"persuade":{"zh":"v.说服，劝说","syns":["influence"],"note":""},"pessimistic":{"zh":"adj.悲观的","syns":["negative"],"note":""},"phase":{"zh":"n.阶段","syns":["process"],"note":""},"physical":{"zh":"adj.身体上的；物质的","syns":["body"],"note":""},"plagiarise":{"zh":"v.抄袭","syns":["copy"],"note":""},"plenty of":{"zh":"大量的","syns":["many"],"note":""},"plot":{"zh":"v.密谋","syns":["plan"],"note":""},"pose":{"zh":"v.提出，造成，形成","syns":["cause"],"note":""},"portable":{"zh":"adj.可携带的","syns":["conveyable"],"note":""},"poverty":{"zh":"n.贫穷","syns":["poor"],"note":""},"praise":{"zh":"n.赞扬","syns":["commend"],"note":""},"predict":{"zh":"v.预测，预知","syns":["expect"],"note":""},"pressing":{"zh":"adj.迫切的","syns":["urgent"],"note":""},"private":{"zh":"adj.私人的；私有的；私下的","syns":["personal"],"note":""},"prohibit":{"zh":"v.禁止的","syns":["not allowed"],"note":""},"prolong":{"zh":"v.拉长，延长","syns":["extend"],"note":""},"promote":{"zh":"v.促进，推销","syns":["improve"],"note":""},"prosper":{"zh":"v.使成功，使繁荣","syns":["success"],"note":""},"purify":{"zh":"v.净化","syns":["clean"],"note":""},"qualify":{"zh":"v.取得资格","syns":["fulfill"],"note":""},"radical":{"zh":"adj.彻底的，根本的","syns":["utmost"],"note":""},"range":{"zh":"n.范围；幅度","syns":["scope"],"note":""},"rare":{"zh":"adj.稀有的","syns":["unusual"],"note":""},"rate":{"zh":"n.等级v.评估","syns":["rank","measure"],"note":""},"react":{"zh":"v.反应","syns":["respond"],"note":""},"recreation":{"zh":"n.娱乐，消遣","syns":["entertainment"],"note":""},"reduction":{"zh":"n.下降，减少","syns":["decrease"],"note":""},"refer to":{"zh":"指(的是)，涉及，提及","syns":["talk about"],"note":""},"rehearsal":{"zh":"n.排演；预演；练习","syns":["preparation"],"note":""},"reject":{"zh":"v.拒绝，排斥，丢弃","syns":["exclude"],"note":""},"relevant":{"zh":"adj.相关的","syns":["relative"],"note":""},"religious":{"zh":"adj.宗教的；虔诚的","syns":["sacred"],"note":""},"reluctant":{"zh":"adj.不情愿的","syns":["unwilling"],"note":""},"reproduce":{"zh":"v.繁殖","syns":["breed"],"note":""},"responsible":{"zh":"adj.负责的，可靠的；有责任的","syns":["liable"],"note":""},"revision":{"zh":"n.修正","syns":["editing"],"note":""},"revive":{"zh":"v.使复苏，恢复","syns":["renaissance"],"note":""},"ruin":{"zh":"v.毁灭","syns":["destroy"],"note":""},"scenic":{"zh":"adj.风景优美的","syns":["beautiful"],"note":""},"shade":{"zh":"n.遮阳；阴影","syns":["shelter"],"note":""},"skepticism":{"zh":"n.怀疑","syns":["doubt"],"note":""},"soar":{"zh":"v.激增","syns":["increase"],"note":""},"solely":{"zh":"adv.唯一地","syns":["alone"],"note":""},"solicitor":{"zh":"n.律师","syns":["lawyer"],"note":""},"steer":{"zh":"v.控制，引导","syns":["manage"],"note":""},"stimulate":{"zh":"v.刺激，激励","syns":["motivate"],"note":""},"stride":{"zh":"n.进展","syns":["progress"],"note":""},"succumb":{"zh":"vi.屈服","syns":["yield"],"note":""},"subdivide":{"zh":"v.把……细分","syns":["break down"],"note":""},"subtle":{"zh":"adj.微妙的","syns":["delicate"],"note":""},"substance":{"zh":"n.物质；实质","syns":["matter"],"note":""},"sufficiency":{"zh":"n.足量，充足","syns":["enough"],"note":""},"supersede":{"zh":"v.取代，代替","syns":["replace"],"note":""},"suppress":{"zh":"v.抑制，隐瞒","syns":["hold"],"note":""},"supremacy":{"zh":"n.至高无上，很高的地位","syns":["priority"],"note":""},"suspicious":{"zh":"adj.可疑的","syns":["odd"],"note":""},"sustainable":{"zh":"adj.可持续的","syns":["long-term"],"note":""},"symptom":{"zh":"n.症状，征兆","syns":["sign"],"note":""},"tension":{"zh":"n.紧张，不安","syns":["upset"],"note":""},"term":{"zh":"n.术语","syns":["word"],"note":""},"throughout":{"zh":"adv.自始至终，到处；全部","syns":["anywhere"],"note":""},"toll":{"zh":"n.通行费v.征收","syns":["charge"],"note":""},"trace":{"zh":"n.追溯；痕迹","syns":["track"],"note":""},"transcend":{"zh":"v.胜过，超越","syns":["excel"],"note":""},"transit":{"zh":"n.运输；经过v.运送","syns":["send"],"note":""},"tremendous":{"zh":"adj.巨大的，惊人的","syns":["vast"],"note":""},"trigger":{"zh":"n.触发，引发，引起","syns":["begin"],"note":""},"tropical":{"zh":"adj.热带的","syns":["hot"],"note":""},"unbiased":{"zh":"adj.公正的，无偏见的","syns":["fair"],"note":""},"uniform":{"zh":"adj.始终如一的","syns":["consistent"],"note":""},"valuable":{"zh":"adj.宝贵的，有价值的","syns":["benefit"],"note":""},"versatile":{"zh":"adj.多功能","syns":["all-around"],"note":""},"view":{"zh":"v.看","syns":["overlook"],"note":""},"violent":{"zh":"adj.暴力的；猛烈的","syns":["fierce"],"note":""},"visible":{"zh":"adj.明显的，看得见的","syns":["see"],"note":""},"visual":{"zh":"adj.视觉的","syns":["image"],"note":""},"well-being":{"zh":"n.健康，康乐","syns":["health"],"note":""}};
+var LEVELS = [{"name":"第1关 · 高频词初识","time":100,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"resemble","syns":["look like"]},{"h":"recognize","syns":["identify"]},{"h":"adjust","syns":["change"]},{"h":"approach","syns":["method"]},{"h":"fundamental","syns":["basic"]},{"h":"rely on","syns":["depend on"]}]},{"name":"第2关 · 高频词初识","time":100,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"domestic","syns":["home"]},{"h":"measure","syns":["assess"]},{"h":"trait","syns":["characteristic"]},{"h":"coin","syns":["invent"]},{"h":"artificial","syns":["synthetic"]},{"h":"prompt","syns":["initiate"]}]},{"name":"第3关 · 高频词初识","time":90,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"exchange","syns":["share"]},{"h":"underlie","syns":["root"]},{"h":"ignore","syns":["neglect"]},{"h":"fertiliser","syns":["chemical"]},{"h":"that","syns":["this"]},{"h":"and","syns":["as well as"]}]},{"name":"第4关 · 高频词初识","time":90,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"rather than","syns":["but"]},{"h":"thanks to","syns":["owing to"]},{"h":"recognize","syns":["perceive"]},{"h":"adjust","syns":["shift"]},{"h":"fundamental","syns":["preliminary"]},{"h":"domestic","syns":["local"]}]},{"name":"第5关 · 巩固提升","time":80,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"resemble","syns":["be similar to"]},{"h":"measure","syns":["calculate"]},{"h":"trait","syns":["property"]},{"h":"ignore","syns":["overlook"]},{"h":"coin","syns":["first used"]}]},{"name":"第6关 · 巩固提升","time":80,"showZh":true,"hints":2,"glow":false,"chapter":1,"groups":[{"h":"prompt","syns":["immediately"]},{"h":"underlie","syns":["ground"]},{"h":"thanks to","syns":["due to"]},{"h":"artificial","syns":["man-made"]},{"h":"approach","syns":["way"]}]},{"name":"第7关 · 核心进阶","time":92,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"diversity","syns":["variety"]},{"h":"detect","syns":["find"]},{"h":"isolate","syns":["inaccessible"]},{"h":"avoid","syns":["escape"]},{"h":"budget","syns":["fund"]},{"h":"adapt to","syns":["fit"]},{"h":"alternative","syns":["substitute"]},{"h":"compensate","syns":["make up"]},{"h":"component","syns":["proportion"]},{"h":"military","syns":["weapon"]}]},{"name":"第8关 · 核心进阶","time":90,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"criteria","syns":["standard"]},{"h":"curriculum","syns":["syllabus"]},{"h":"feasible","syns":["realistic"]},{"h":"constrain","syns":["stop"]},{"h":"deficiency","syns":["shortage"]},{"h":"supplement","syns":["provision"]},{"h":"distinguish","syns":["separate"]},{"h":"analyze","syns":["examine"]},{"h":"emphasize","syns":["focus on"]},{"h":"enormous","syns":["massive"]}]},{"name":"第9关 · 核心进阶","time":88,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"imitate","syns":["mimic"]},{"h":"impair","syns":["damage"]},{"h":"hinder","syns":["impede"]},{"h":"legitimate","syns":["legal"]},{"h":"limitation","syns":["restriction"]},{"h":"convention","syns":["method"]},{"h":"demanding","syns":["troublesome"]},{"h":"determine","syns":["decide"]},{"h":"accelerate","syns":["speed up"]},{"h":"ancient","syns":["aged"]}]},{"name":"第10关 · 核心进阶","time":86,"showZh":true,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"beneficial","syns":["helpful"]},{"h":"chronic","syns":["lasting"]},{"h":"conscious","syns":["aware"]},{"h":"minimize","syns":["reduce"]},{"h":"immunity","syns":["resistance"]},{"h":"imperative","syns":["compelling"]},{"h":"secrete","syns":["discharge"]},{"h":"exaggerate","syns":["overstate"]},{"h":"transmit","syns":["pass"]},{"h":"extinct","syns":["die out"]}]},{"name":"第11关 · 核心进阶","time":84,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"exclusive","syns":["only"]},{"h":"guarantee","syns":["assure"]},{"h":"inherit","syns":["receive"]},{"h":"witness","syns":["view"]},{"h":"magnetic","syns":["attractive"]},{"h":"loss","syns":["waste"]},{"h":"option","syns":["choice"]},{"h":"prefer to","syns":["rather"]},{"h":"priority","syns":["preference"]},{"h":"primary","syns":["principle"]}]},{"name":"第12关 · 核心进阶","time":82,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"principle","syns":["rule"]},{"h":"potential","syns":["possibility"]},{"h":"quantity","syns":["number"]},{"h":"settle","syns":["fix"]},{"h":"sophisticate","syns":["complicate"]},{"h":"specific","syns":["detailed"]},{"h":"survive","syns":["remain"]},{"h":"swift","syns":["quick"]},{"h":"unexpectedly","syns":["surprising"]},{"h":"surrounding","syns":["setting"]}]},{"name":"第13关 · 核心进阶","time":80,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"attempt","syns":["try"]},{"h":"expertise","syns":["knowledge"]},{"h":"faculty","syns":["ability"]},{"h":"donate","syns":["contribute"]},{"h":"dynamics","syns":["energy"]},{"h":"incentive","syns":["motive"]},{"h":"mortality","syns":["death"]},{"h":"peripheral","syns":["unimportant"]},{"h":"vicinity","syns":["neighbourhood"]},{"h":"threaten","syns":["endanger"]}]},{"name":"第14关 · 核心进阶","time":78,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"practice","syns":["method"]},{"h":"bacteria","syns":["virus"]},{"h":"be subject to","syns":["face"]},{"h":"be liable to","syns":["potential"]},{"h":"innate","syns":["built-in"]},{"h":"pattern","syns":["formation"]},{"h":"therapy","syns":["treatment"]},{"h":"original","syns":["initial"]},{"h":"confidential","syns":["undisclosed"]},{"h":"cognitive","syns":["mental"]}]},{"name":"第15关 · 核心进阶","time":76,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"comply with","syns":["obey"]},{"h":"consult","syns":["ask for advice"]},{"h":"superior","syns":["higher"]},{"h":"co-operation","syns":["support"]},{"h":"co-ordinate","syns":["organize"]},{"h":"differ","syns":["vary"]},{"h":"cue","syns":["hint"]},{"h":"signal","syns":["symbol"]},{"h":"abandon","syns":["quit"]},{"h":"halt","syns":["stop"]}]},{"name":"第16关 · 核心进阶","time":74,"showZh":false,"hints":2,"glow":false,"chapter":2,"groups":[{"h":"fragile","syns":["vulnerable"]},{"h":"retain","syns":["maintain"]},{"h":"vanish","syns":["disappear"]},{"h":"delivery","syns":["send"]},{"h":"erode","syns":["rust"]},{"h":"induce","syns":["cause"]},{"h":"stable","syns":["constant"]},{"h":"integrate","syns":["combine"]},{"h":"equal","syns":["fair"]},{"h":"grant","syns":["offer"]}]},{"name":"第17关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"diversity","syns":["variety","difference"]},{"h":"detect","syns":["find","look for"]},{"h":"avoid","syns":["escape","evitable"]},{"h":"budget","syns":["fund","financial"]},{"h":"adapt to","syns":["fit","suit"]},{"h":"compensate","syns":["make up","offset"]},{"h":"military","syns":["weapon","army"]},{"h":"curriculum","syns":["syllabus","course of study"]}]},{"name":"第18关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"feasible","syns":["realistic","viable"]},{"h":"constrain","syns":["stop","control"]},{"h":"deficiency","syns":["shortage","defect"]},{"h":"distinguish","syns":["separate","differentiate"]},{"h":"analyze","syns":["examine","diagnose"]},{"h":"emphasize","syns":["focus on","stress"]},{"h":"enormous","syns":["massive","large"]},{"h":"imitate","syns":["mimic","copy"]}]},{"name":"第19关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"impair","syns":["damage","diminish"]},{"h":"hinder","syns":["impede","prevent"]},{"h":"convention","syns":["method","tradition"]},{"h":"ancient","syns":["aged","old"]},{"h":"beneficial","syns":["helpful","advantageous"]},{"h":"conscious","syns":["aware","knowing"]},{"h":"minimize","syns":["reduce","lessen"]},{"h":"imperative","syns":["compelling","necessary"]}]},{"name":"第20关 · 一词多义","time":78,"showZh":false,"hints":2,"glow":true,"chapter":2,"groups":[{"h":"secrete","syns":["discharge","exude"]},{"h":"transmit","syns":["pass","send"]},{"h":"extinct","syns":["die out","lost"]},{"h":"witness","syns":["view","see"]},{"h":"loss","syns":["waste","gone"]},{"h":"priority","syns":["preference","preferential"]},{"h":"primary","syns":["principle","main"]},{"h":"settle","syns":["fix","figure out"]}]},{"name":"第21关 · 全词通关","time":72,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"accumulate","syns":["gather"]},{"h":"addictive","syns":["habit"]},{"h":"adversity","syns":["trouble"]},{"h":"aggression","syns":["attack"]},{"h":"agreeable","syns":["pleasant"]},{"h":"aid","syns":["help"]},{"h":"allergic","syns":["irritate"]},{"h":"altitude","syns":["height"]},{"h":"application","syns":["utilization"]},{"h":"approve","syns":["agree"]}]},{"name":"第22关 · 全词通关","time":71,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"array","syns":["order"]},{"h":"assign","syns":["allocate"]},{"h":"association","syns":["union"]},{"h":"attitude","syns":["opinion"]},{"h":"authority","syns":["government"]},{"h":"be consistent with","syns":["compatible"]},{"h":"bear","syns":["tolerate"]},{"h":"blight","syns":["destroy"]},{"h":"boundary","syns":["barrier"]},{"h":"bungle","syns":["mishandle"]}]},{"name":"第23关 · 全词通关","time":70,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"burden","syns":["load"]},{"h":"calamity","syns":["disaster"]},{"h":"capacity","syns":["volume"]},{"h":"catastrophic","syns":["disastrous"]},{"h":"cater","syns":["serve"]},{"h":"certify","syns":["verify"]},{"h":"civic","syns":["municipal"]},{"h":"comment","syns":["remark"]},{"h":"commitment","syns":["engagement"]},{"h":"communal","syns":["public"]}]},{"name":"第24关 · 全词通关","time":69,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"commute","syns":["travel"]},{"h":"compare","syns":["contrast"]},{"h":"conceal","syns":["hide"]},{"h":"concentrate","syns":["focus"]},{"h":"concur","syns":["agree"]},{"h":"confer","syns":["grant"]},{"h":"conflict","syns":["unharmonious"]},{"h":"confuse","syns":["puzzle"]},{"h":"conservative","syns":["traditional"]},{"h":"considerable","syns":["significant"]}]},{"name":"第25关 · 全词通关","time":68,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"contingent","syns":["uncertain"]},{"h":"controversial","syns":["disputable"]},{"h":"correlation","syns":["link"]},{"h":"courtship","syns":["mate"]},{"h":"crash","syns":["collapse"]},{"h":"credibility","syns":["reliance"]},{"h":"criminal","syns":["conviction"]},{"h":"crisis","syns":["risk"]},{"h":"criticism","syns":["condemn"]},{"h":"curb","syns":["restrict"]}]},{"name":"第26关 · 全词通关","time":67,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"damp","syns":["wet"]},{"h":"dazzle","syns":["flash"]},{"h":"deadline","syns":["limit"]},{"h":"delay","syns":["postpone"]},{"h":"democratic","syns":["republic"]},{"h":"demographic","syns":["population statistic"]},{"h":"dental","syns":["teeth"]},{"h":"depression","syns":["frustration"]},{"h":"designate","syns":["appoint"]},{"h":"detain","syns":["hold"]}]},{"name":"第27关 · 全词通关","time":66,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"devastate","syns":["wreck"]},{"h":"disclose","syns":["expose"]},{"h":"disparate","syns":["different"]},{"h":"display","syns":["show"]},{"h":"disrupt","syns":["destroy"]},{"h":"distract","syns":["divert"]},{"h":"distribute","syns":["spread"]},{"h":"documentation","syns":["record"]},{"h":"domain","syns":["field"]},{"h":"dominant","syns":["overbearing"]}]},{"name":"第28关 · 全词通关","time":65,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"dramatic","syns":["striking"]},{"h":"drought","syns":["dry"]},{"h":"durable","syns":["lasting"]},{"h":"eco-friendly","syns":["environmentally-friendly"]},{"h":"elaborate","syns":["illustrate"]},{"h":"elderly","syns":["aged"]},{"h":"eliminate","syns":["dispose"]},{"h":"elusive","syns":["hard"]},{"h":"encyclopaedia","syns":["entire range of knowledge"]},{"h":"entrepreneur","syns":["boss"]}]},{"name":"第29关 · 全词通关","time":64,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"equator","syns":["geography"]},{"h":"erratically","syns":["unpredictably"]},{"h":"established","syns":["built"]},{"h":"estate","syns":["property"]},{"h":"ethical","syns":["moral"]},{"h":"eventually","syns":["finally"]},{"h":"evidence","syns":["proof"]},{"h":"evolve","syns":["develop"]},{"h":"exhausted","syns":["fatigue"]},{"h":"experiment","syns":["test"]}]},{"name":"第30关 · 全词通关","time":63,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"exceptional","syns":["extreme"]},{"h":"explicit","syns":["clear"]},{"h":"exploit","syns":["use"]},{"h":"extend","syns":["expand"]},{"h":"extract","syns":["quotation"]},{"h":"famine","syns":["hunger"]},{"h":"finite","syns":["limited"]},{"h":"fitness","syns":["health"]},{"h":"foe","syns":["enemy"]},{"h":"format","syns":["structure"]}]},{"name":"第31关 · 全词通关","time":62,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"fragment","syns":["piece"]},{"h":"freeze","syns":["chill"]},{"h":"fulfill","syns":["execute"]},{"h":"gene","syns":["factor"]},{"h":"gifted","syns":["talented"]},{"h":"graphic","syns":["picture"]},{"h":"habitat","syns":["residence"]},{"h":"harbor","syns":["hold"]},{"h":"hardship","syns":["difficult"]},{"h":"harsh","syns":["rough"]}]},{"name":"第32关 · 全词通关","time":61,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"hypothesis","syns":["assumption"]},{"h":"impact","syns":["influence"]},{"h":"impressive","syns":["touching"]},{"h":"in accordance with","syns":["conform"]},{"h":"inaccurate","syns":["incorrect"]},{"h":"inactive","syns":["passive"]},{"h":"inappropriate","syns":["hard"]},{"h":"indulge","syns":["spoil"]},{"h":"infest","syns":["plague"]},{"h":"installment","syns":["payment on its completion"]}]},{"name":"第33关 · 全词通关","time":60,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"intelligence","syns":["mind"]},{"h":"intense","syns":["strong"]},{"h":"interaction","syns":["social activities"]},{"h":"interference","syns":["interdependence"]},{"h":"interior","syns":["inner"]},{"h":"interrupt","syns":["stop"]},{"h":"introverted","syns":["shyness"]},{"h":"involve","syns":["associate"]},{"h":"keen","syns":["strong"]},{"h":"label","syns":["display"]}]},{"name":"第34关 · 全词通关","time":59,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"lack","syns":["shortage"]},{"h":"landscape","syns":["scene"]},{"h":"likelihood","syns":["chance"]},{"h":"limb","syns":["arm or leg"]},{"h":"linguistic","syns":["language"]},{"h":"log","syns":["record"]},{"h":"look-in","syns":["opportunity"]},{"h":"lopsided","syns":["uneven"]},{"h":"mainly","syns":["primarily"]},{"h":"malfunction","syns":["breakdown"]}]},{"name":"第35关 · 全词通关","time":58,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"mammal","syns":["creature"]},{"h":"manage to do","syns":["success"]},{"h":"manifest","syns":["obvious"]},{"h":"manufacture","syns":["produce"]},{"h":"marine","syns":["sea"]},{"h":"mate","syns":["spouse"]},{"h":"mechanism","syns":["method"]},{"h":"mental","syns":["intelligent"]},{"h":"mercury","syns":["liquid metal"]},{"h":"meteorological","syns":["weather"]}]},{"name":"第36关 · 全词通关","time":57,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"migrate","syns":["move"]},{"h":"moisture","syns":["humidity"]},{"h":"monitor","syns":["surveillance"]},{"h":"motif","syns":["theme"]},{"h":"mould","syns":["form"]},{"h":"native","syns":["original"]},{"h":"nocturnal","syns":["night"]},{"h":"norm","syns":["regulation"]},{"h":"notoriety","syns":["famous"]},{"h":"objective","syns":["goal"]}]},{"name":"第37关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"obligation","syns":["responsibility"]},{"h":"obscure","syns":["hide"]},{"h":"obtain","syns":["get"]},{"h":"odd","syns":["strange"]},{"h":"odour","syns":["smell"]},{"h":"offensive","syns":["hostile"]},{"h":"official","syns":["authority"]},{"h":"optimum","syns":["best"]},{"h":"ordinary","syns":["common"]},{"h":"organ","syns":["a part of a body"]}]},{"name":"第38关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"out of the question","syns":["impossible"]},{"h":"overcome","syns":["defeat"]},{"h":"overtake","syns":["surpass"]},{"h":"paralyse","syns":["cannot move"]},{"h":"paramount","syns":["principal"]},{"h":"participate","syns":["join"]},{"h":"patient","syns":["repetitive"]},{"h":"peak","syns":["top"]},{"h":"permit","syns":["allow"]},{"h":"persuade","syns":["influence"]}]},{"name":"第39关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"pessimistic","syns":["negative"]},{"h":"phase","syns":["process"]},{"h":"physical","syns":["body"]},{"h":"plagiarise","syns":["copy"]},{"h":"plenty of","syns":["many"]},{"h":"plot","syns":["plan"]},{"h":"pose","syns":["cause"]},{"h":"portable","syns":["conveyable"]},{"h":"poverty","syns":["poor"]},{"h":"praise","syns":["commend"]}]},{"name":"第40关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"predict","syns":["expect"]},{"h":"pressing","syns":["urgent"]},{"h":"private","syns":["personal"]},{"h":"prohibit","syns":["not allowed"]},{"h":"prolong","syns":["extend"]},{"h":"promote","syns":["improve"]},{"h":"prosper","syns":["success"]},{"h":"purify","syns":["clean"]},{"h":"qualify","syns":["fulfill"]},{"h":"radical","syns":["utmost"]}]},{"name":"第41关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"range","syns":["scope"]},{"h":"rare","syns":["unusual"]},{"h":"rate","syns":["rank"]},{"h":"react","syns":["respond"]},{"h":"recreation","syns":["entertainment"]},{"h":"reduction","syns":["decrease"]},{"h":"refer to","syns":["talk about"]},{"h":"rehearsal","syns":["preparation"]},{"h":"reject","syns":["exclude"]},{"h":"relevant","syns":["relative"]}]},{"name":"第42关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"religious","syns":["sacred"]},{"h":"reluctant","syns":["unwilling"]},{"h":"reproduce","syns":["breed"]},{"h":"responsible","syns":["liable"]},{"h":"revision","syns":["editing"]},{"h":"revive","syns":["renaissance"]},{"h":"ruin","syns":["destroy"]},{"h":"scenic","syns":["beautiful"]},{"h":"shade","syns":["shelter"]},{"h":"skepticism","syns":["doubt"]}]},{"name":"第43关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"soar","syns":["increase"]},{"h":"solely","syns":["alone"]},{"h":"solicitor","syns":["lawyer"]},{"h":"steer","syns":["manage"]},{"h":"stimulate","syns":["motivate"]},{"h":"stride","syns":["progress"]},{"h":"succumb","syns":["yield"]},{"h":"subdivide","syns":["break down"]},{"h":"subtle","syns":["delicate"]},{"h":"substance","syns":["matter"]}]},{"name":"第44关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"sufficiency","syns":["enough"]},{"h":"supersede","syns":["replace"]},{"h":"suppress","syns":["hold"]},{"h":"supremacy","syns":["priority"]},{"h":"suspicious","syns":["odd"]},{"h":"sustainable","syns":["long-term"]},{"h":"symptom","syns":["sign"]},{"h":"tension","syns":["upset"]},{"h":"term","syns":["word"]},{"h":"throughout","syns":["anywhere"]}]},{"name":"第45关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"toll","syns":["charge"]},{"h":"trace","syns":["track"]},{"h":"transcend","syns":["excel"]},{"h":"transit","syns":["send"]},{"h":"tremendous","syns":["vast"]},{"h":"trigger","syns":["begin"]},{"h":"tropical","syns":["hot"]},{"h":"unbiased","syns":["fair"]},{"h":"uniform","syns":["consistent"]},{"h":"valuable","syns":["benefit"]}]},{"name":"第46关 · 全词通关","time":56,"showZh":false,"hints":1,"glow":false,"chapter":3,"groups":[{"h":"versatile","syns":["all-around"]},{"h":"view","syns":["overlook"]},{"h":"violent","syns":["fierce"]},{"h":"visible","syns":["see"]},{"h":"visual","syns":["image"]},{"h":"well-being","syns":["health"]},{"h":"objective","syns":["goal"]},{"h":"supersede","syns":["replace"]},{"h":"ethical","syns":["moral"]},{"h":"distribute","syns":["spread"]}]}];
+
+var SYN_ZH = {
+  'look like': '看起来像',
+  'like': '像；如同',
+  'identify': '识别；确认',
+  'change': '改变',
+  'method': '方法',
+  'basic': '基本的',
+  'depend on': '依赖；取决于',
+  'home': '家；国内的',
+  'assess': '评估',
+  'characteristic': '特征',
+  'invent': '发明；创造',
+  'synthetic': '合成的',
+  'initiate': '发起；促进',
+  'share': '分享；共有',
+  'root': '根源；根基',
+  'neglect': '忽视',
+  'chemical': '化学的；化学品',
+  'this': '这',
+  'as well as': '以及；和',
+  'but': '但是；而是',
+  'owing to': '由于',
+  'perceive': '察觉；认知',
+  'shift': '转变',
+  'preliminary': '初步的',
+  'rudimentary': '初步的；基础的',
+  'local': '当地的；本地的',
+  'acknowledge': '承认；认可',
+  'be similar to': '与……相似',
+  'calculate': '计算；估算',
+  'property': '属性；特性',
+  'overlook': '忽视；忽略',
+  'first used': '首次使用',
+  'immediately': '立即',
+  'ground': '基础；依据',
+  'based on': '基于',
+  'due to': '由于',
+  'man-made': '人造的',
+  'or': '或者；否则',
+  'stem from': '源于',
+  'way': '方法；途径'
+};
+
+var CHAPTERS = [
+  { key: 1, title: '第1章 · 高频起点', pills: ['第1类考点词', '54 词 · 全 1:1 配对'], desc: '20 个超高频考点词 + 34 个真题同义替换词，对应雅思阅读 7 分以上能力。' },
+  { key: 2, title: '第2章 · 核心进阶', pills: ['第2类考点词', '171 词 · 1:1 + 一词多义'], desc: '100 个高频考点词 + 71 个真题同义替换词，释义逐步收起，中段引入一词多义。' },
+  { key: 3, title: '第3章 · 全词通关', pills: ['第3类考点词', '313 词 · 混合挑战'], desc: '256 个考点词 + 57 个同义替换词，隐藏释义、共享同义词、限时更紧。' }
+];
+
+/* ============================================================
+   游戏状态
+   ============================================================ */
+var STORE_KEY = 'ielts538_synonym_v1';
+var progress = loadProgress();
+var state = {
+  screen: 'home',
+  level: null,
+  reviewLevel: null,
+  cards: [],
+  hubs: [],
+  selected: null,
+  hubsLeft: 0,
+  hintsLeft: 0,
+  combo: 0,
+  maxCombo: 0,
+  wrongCount: 0,
+  correctCount: 0,
+  lastMatchAt: 0,
+  deadline: 0,
+  timerId: null,
+  endTimer: null,
+  locked: false,
+  soundOn: true
+};
+
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return { stars: {}, done: [], wrong: [], seenWords: 0 };
+    var p = JSON.parse(raw);
+    p.stars = p.stars || {};
+    p.done = p.done || [];
+    p.wrong = p.wrong || [];
+    p.seenWords = p.seenWords || 0;
+    return p;
+  } catch (e) {
+    return { stars: {}, done: [], wrong: [], seenWords: 0 };
+  }
+}
+
+function saveProgress() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {}
+}
+
+function isUnlocked(idx) {
+  if (idx === 0) return true;
+  return progress.done.indexOf(idx - 1) !== -1;
+}
+
+function chapterLevels(ch) {
+  var out = [];
+  LEVELS.forEach(function (lv, i) { if (lv.chapter === ch) out.push(i); });
+  return out;
+}
+
+/* ============================================================
+   工具
+   ============================================================ */
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function fmtTime(ms) {
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+
+function starsFor(levelIdx, wrongCount, remaining, limit, timeout) {
+  if (timeout) return 0;
+  var ratio = remaining / limit;
+  if (wrongCount === 0 && ratio >= 0.3) return 3;
+  if (wrongCount <= 2 || ratio >= 0.1) return 2;
+  return 1;
+}
+
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+function totalStars() {
+  return Object.keys(progress.stars).reduce(function (sum, k) { return sum + (progress.stars[k] || 0); }, 0);
+}
+
+/* ============================================================
+   音效 / 震动
+   ============================================================ */
+var audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function tone(freq, dur, type, delay, vol) {
+  if (!state.soundOn || !audioCtx) return;
+  try {
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.16, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + (dur || 0.18));
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + (dur || 0.18) + 0.02);
+  } catch (e) {}
+}
+
+function sfxCorrect() { tone(659, 0.12, 'sine', 0, 0.14); tone(880, 0.18, 'sine', 0.09, 0.12); }
+function sfxWrong() { tone(160, 0.2, 'sawtooth', 0, 0.1); }
+function sfxWin() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, 'sine', i * 0.12, 0.14); }); }
+function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+
+/* ============================================================
+   消除特效
+   ============================================================ */
+var FX_COLORS = ['#2B7FD8', '#2B7FD8', '#F4D758', '#F4D758', '#F4D758', '#E84A5F'];
+function burstParticles(x, y, n) {
+  var layer = document.getElementById('fx-layer');
+  n = n || 20;
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement('span');
+    p.className = 'particle';
+    var size = 7 + Math.random() * 10;
+    var dx = (Math.random() - 0.5) * 210;
+    var dy = -25 - Math.random() * 130;
+    var rot = (Math.random() - 0.5) * 240;
+    var color = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+    var shape = '';
+    if (i % 4 === 0) {
+      shape = 'clip-path:polygon(50% 0%,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0% 50%,39% 39%);';
+    } else if (i % 4 === 1) {
+      shape = 'border-radius:2px;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);';
+    }
+    p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size + 'px;background:' + color + ';' + shape + '--dx:' + dx + 'px;--dy:' + dy + 'px;--rot:' + rot + 'deg;';
+    layer.appendChild(p);
+    setTimeout(function () { p.remove(); }, 750);
+  }
+}
+
+function ringAt(x, y) {
+  var ring = document.createElement('span');
+  ring.className = 'match-ring';
+  ring.style.left = x + 'px';
+  ring.style.top = y + 'px';
+  document.body.appendChild(ring);
+  setTimeout(function () { ring.remove(); }, 550);
+}
+
+function scoreAt(x, y, combo) {
+  var el = document.createElement('span');
+  el.className = 'float-score' + (combo > 1 ? ' combo' : '');
+  el.textContent = combo > 1 ? '连击 ×' + combo : '+1';
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 950);
+}
+
+function flyTo(el, targetRect) {
+  var r = el.getBoundingClientRect();
+  var tx = targetRect.left + targetRect.width / 2 - (r.left + r.width / 2);
+  var ty = targetRect.top + targetRect.height / 2 - (r.top + r.height / 2);
+  el.style.setProperty('--dx', tx + 'px');
+  el.style.setProperty('--dy', ty + 'px');
+  el.style.setProperty('--rot', (Math.random() * 14 - 7).toFixed(1) + 'deg');
+  el.classList.add('matched');
+}
+
+/* ============================================================
+   屏幕渲染
+   ============================================================ */
+function go(screen) {
+  state.screen = screen;
+  document.querySelectorAll('.screen').forEach(function (s) {
+    s.classList.toggle('active', s.id === 'screen-' + screen);
+  });
+  if (screen === 'home') renderHome();
+  window.scrollTo(0, 0);
+}
+
+function renderHome() {
+  document.getElementById('stat-stars').textContent = totalStars();
+  document.getElementById('stat-done').textContent = progress.done.length + ' / ' + LEVELS.length;
+  document.getElementById('stat-words').textContent = progress.seenWords;
+
+  var wrap = document.getElementById('chapters');
+  wrap.innerHTML = '';
+  CHAPTERS.forEach(function (ch) {
+    var idxs = chapterLevels(ch.key);
+    var done = idxs.filter(function (i) { return progress.done.indexOf(i) !== -1; }).length;
+    var block = document.createElement('div');
+    block.className = 'chapter-block';
+    var lvHtml = '';
+    idxs.forEach(function (i) {
+      var lv = LEVELS[i];
+      var unlocked = isUnlocked(i);
+      var stars = progress.stars[i] || 0;
+      var starHtml = '';
+      for (var s = 1; s <= 3; s++) starHtml += '<span class="star' + (s <= stars ? ' on' : '') + '">★</span>';
+      var multi = lv.groups.some(function (g) { return g.syns.length > 1; });
+      lvHtml +=
+        '<button class="level-card' + (unlocked ? '' : ' locked') + '" data-level="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
+        '<span class="level-num">' + (unlocked ? pad2(i + 1) : '🔒') + '</span>' +
+        '<span class="level-info"><h3>' + lv.name + '</h3><p>' + lv.groups.length + ' 组 · ' + lv.time + ' 秒' +
+        (multi ? ' · 一词多义' : '') + (unlocked ? '' : ' · 通关上一关解锁') + '</p></span>' +
+        '<span class="level-stars">' + starHtml + '</span></button>';
+    });
+    block.innerHTML =
+      '<div class="chapter-card"><div class="chapter-card-inner">' +
+      '<div class="chapter-title-row"><h2>' + ch.title + '</h2>' +
+      ch.pills.map(function (p) { return '<span class="pill pill--blue">' + p + '</span>'; }).join('') +
+      '</div><p>' + ch.desc + '</p>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + (done / idxs.length * 100) + '%"></div></div>' +
+      '<div class="progress-meta"><span>' + done + ' / ' + idxs.length + ' 关</span><span>3 星 = 无失误且用时少</span></div>' +
+      '</div></div>' +
+      '<div class="level-list">' + lvHtml + '</div>';
+    wrap.appendChild(block);
+  });
+
+  wrap.querySelectorAll('.level-card').forEach(function (card) {
+    card.addEventListener('click', function () { startLevel(Number(card.getAttribute('data-level'))); });
+  });
+
+  var wb = document.getElementById('wrongbook-card');
+  wb.style.display = progress.wrong.length ? 'flex' : 'none';
+  document.getElementById('wb-count').textContent = progress.wrong.length;
+  document.getElementById('btn-sound').textContent = '音效：' + (state.soundOn ? '开' : '关');
+}
+
+/* ============================================================
+   关卡开始
+   ============================================================ */
+function startLevel(idx, reviewData) {
+  ensureAudio();
+  state.level = idx;
+  state.reviewLevel = reviewData || null;
+  var lv = reviewData || LEVELS[idx];
+
+  var hubs = [];
+  var cards = [];
+  var synCards = {};
+  lv.groups.forEach(function (g, gi) {
+    var distinct = {};
+    g.syns.forEach(function (s) { distinct[s] = 1; });
+    var hub = {
+      id: 'h' + gi, kind: 'hub', text: g.h, group: gi, syns: g.syns,
+      remaining: Object.keys(distinct).length, cleared: false, note: WORDS[g.h].note
+    };
+    hubs.push(hub);
+    cards.push(hub);
+  });
+  lv.groups.forEach(function (g, gi) {
+    g.syns.forEach(function (s) {
+      if (synCards[s]) {
+        synCards[s].validHubs.push(gi);
+        return;
+      }
+      var sc = { id: 's' + gi + '_' + s, kind: 'syn', text: s, group: gi, validHubs: [gi], zh: SYN_ZH[s] || '' };
+      synCards[s] = sc;
+      cards.push(sc);
+    });
+  });
+
+  state.cards = shuffle(cards);
+  state.hubs = hubs;
+  state.selected = null;
+  state.hubsLeft = hubs.length;
+  state.hintsLeft = lv.hints || 2;
+  state.combo = 0;
+  state.maxCombo = 0;
+  state.wrongCount = 0;
+  state.correctCount = 0;
+  state.lastMatchAt = 0;
+  state.locked = false;
+  state.deadline = Date.now() + lv.time * 1000;
+  if (state.endTimer) { clearTimeout(state.endTimer); state.endTimer = null; }
+
+  document.getElementById('play-level-name').textContent = reviewData ? '错词复习' : lv.name;
+  document.getElementById('play-level-sub').textContent = reviewData
+    ? lv.groups.length + ' 组错词 · 不占通关进度'
+    : '第' + lv.chapter + '章' + (lv.glow ? ' · 一词多义' : '') + (lv.showZh ? ' · 释义可见' : ' · 隐藏释义');
+  document.getElementById('pairs-left').textContent = state.hubsLeft;
+  document.getElementById('combo-num').textContent = '0';
+  document.getElementById('combo-mul').textContent = '×1';
+  document.getElementById('btn-hint').textContent = '提示 ×' + state.hintsLeft;
+  document.getElementById('btn-hint').disabled = state.hintsLeft <= 0;
+
+  renderBoard(lv);
+  go('play');
+
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(tick, 250);
+  tick();
+}
+
+function renderBoard(lv) {
+  var board = document.getElementById('board');
+  board.innerHTML = '';
+  state.cards.forEach(function (c) {
+    var el = document.createElement('button');
+    el.className = 'card';
+    el.setAttribute('data-kind', c.kind);
+    el.setAttribute('aria-label', (c.kind === 'hub' ? '考点词 ' : '同义词 ') + c.text);
+    var longCls = c.text.length > 11 ? ' word--long' : '';
+    var badge = '';
+    if (c.kind === 'hub' && c.remaining > 1) badge = '<span class="hub-badge">同义×' + c.remaining + '</span>';
+    var zhHtml = (lv.showZh && c.zh) ? '<span class="zh">' + c.zh + '</span>' : '';
+    el.innerHTML =
+      '<span class="side-tag">' + (c.kind === 'hub' ? '考点' : '替换') + '</span>' + badge +
+      '<span class="word' + longCls + '">' + c.text + '</span>' + zhHtml;
+    el.addEventListener('click', function () { onCardTap(el, c); });
+    board.appendChild(el);
+    c.el = el;
+  });
+}
+
+function tick() {
+  var remain = state.deadline - Date.now();
+  document.getElementById('timer-text').textContent = fmtTime(remain);
+  document.getElementById('hud-timer').classList.toggle('danger', remain < 15000);
+  if (remain <= 0) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+    endLevel(false);
+  }
+}
+
+/* ============================================================
+   配对逻辑（分组匹配 + 共享同义词）
+   ============================================================ */
+function onCardTap(el, c) {
+  if (state.locked) return;
+  if (el.classList.contains('matched')) return;
+  ensureAudio();
+
+  if (state.selected && state.selected.el === el) {
+    el.classList.remove('selected');
+    state.selected = null;
+    return;
+  }
+  if (!state.selected) {
+    state.selected = { el: el, card: c };
+    el.classList.add('selected');
+    if (state.level !== null && LEVELS[state.level] && LEVELS[state.level].glow && c.kind === 'hub') {
+      glowCandidates(c);
+    }
+    return;
+  }
+
+  var prev = state.selected;
+  state.selected = null;
+  prev.el.classList.remove('selected');
+  if (prev.card.kind === c.kind) { wrongCards(prev, el); return; }
+
+  var hubSide = c.kind === 'hub' ? c : prev.card;
+  var synSide = c.kind === 'syn' ? c : prev.card;
+  var valid = WORDS[hubSide.text].syns.indexOf(synSide.text) !== -1;
+  if (!valid) { wrongCards(prev, el); return; }
+  matchCards(hubSide, synSide, prev.el, el);
+}
+
+function glowCandidates(hubCard) {
+  state.cards.forEach(function (c) {
+    if (c.kind === 'syn' && c.el && !c.el.classList.contains('matched') && WORDS[hubCard.text].syns.indexOf(c.text) !== -1) {
+      c.el.classList.add('glow');
+      setTimeout(function () { c.el.classList.remove('glow'); }, 700);
+    }
+  });
+}
+
+function matchCards(hubSide, synSide, elA, elB) {
+  state.correctCount++;
+  var now = Date.now();
+  state.combo = (now - state.lastMatchAt <= 5000) ? state.combo + 1 : 1;
+  state.lastMatchAt = now;
+  if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+  document.getElementById('combo-num').textContent = state.combo;
+  document.getElementById('combo-mul').textContent = '×' + (1 + state.combo * 0.1).toFixed(1);
+
+  var synRect = synSide.el.getBoundingClientRect();
+  var hubRect = hubSide.el.getBoundingClientRect();
+  flyTo(synSide.el, hubRect);
+  var mx = (hubRect.left + hubRect.width / 2 + synRect.left + synRect.width / 2) / 2;
+  var my = (hubRect.top + hubRect.height / 2 + synRect.top + synRect.height / 2) / 2;
+  burstParticles(mx, my, 22);
+  ringAt(mx, my);
+  scoreAt(mx, my, state.combo);
+  var board = document.getElementById('board');
+  board.classList.add('pop');
+  setTimeout(function () { board.classList.remove('pop'); }, 240);
+  sfxCorrect();
+  vibrate(20);
+
+  var clearedExtra = [];
+  state.hubs.forEach(function (hub) {
+    if (hub.cleared) return;
+    if (WORDS[hub.text].syns.indexOf(synSide.text) !== -1) {
+      hub.remaining--;
+      if (hub.remaining <= 0) {
+        hub.cleared = true;
+        state.hubsLeft--;
+        flyTo(hub.el, synRect);
+        if (hub.text !== hubSide.text) clearedExtra.push(hub.text);
+      }
+    }
+  });
+
+  showKnowledge(hubSide.text);
+  clearedExtra.forEach(function (hw, i) {
+    setTimeout(function () { showKnowledge(hw); }, 900 + i * 1200);
+  });
+  document.getElementById('pairs-left').textContent = state.hubsLeft;
+
+  if (state.hubsLeft <= 0) {
+    state.locked = true;
+    clearInterval(state.timerId);
+    state.timerId = null;
+    state.endTimer = setTimeout(function () { endLevel(true); }, 700);
+  }
+}
+
+function wrongCards(prev, el) {
+  state.wrongCount++;
+  state.combo = 0;
+  document.getElementById('combo-num').textContent = '0';
+  document.getElementById('combo-mul').textContent = '×1.0';
+  prev.el.classList.add('wrong');
+  el.classList.add('wrong');
+  sfxWrong();
+  vibrate(80);
+  setTimeout(function () { prev.el.classList.remove('wrong'); el.classList.remove('wrong'); }, 420);
+  state.deadline = Math.max(Date.now() + 1000, state.deadline - 3000);
+  addWrong(prev.card);
+  addWrong(el.card);
+  showMiniTip('✗ 不是同义替换，扣 3 秒');
+}
+
+function addWrong(card) {
+  var heads = card.kind === 'hub' ? [card.text] : card.validHubs.map(function (gi) { return state.hubs[gi].text; });
+  heads.forEach(function (h) {
+    if (h && progress.wrong.indexOf(h) === -1) {
+      progress.wrong.push(h);
+      saveProgress();
+    }
+  });
+}
+
+function showMiniTip(msg) {
+  var t = document.getElementById('mini-tip');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showMiniTip._t);
+  showMiniTip._t = setTimeout(function () { t.classList.remove('show'); }, 1100);
+}
+
+function showKnowledge(headword) {
+  var w = WORDS[headword];
+  if (!w) return;
+  var toast = document.getElementById('toast');
+  document.getElementById('toast-word').textContent = headword;
+  document.getElementById('toast-zh').textContent = w.zh;
+  var syns = document.getElementById('toast-syns');
+  syns.innerHTML = '';
+  w.syns.forEach(function (s) {
+    var chip = document.createElement('span');
+    chip.className = 'syn-chip';
+    chip.textContent = s;
+    syns.appendChild(chip);
+  });
+  document.getElementById('toast-note').textContent = w.note || '';
+  toast.classList.add('show');
+  clearTimeout(showKnowledge._t);
+  showKnowledge._t = setTimeout(function () { toast.classList.remove('show'); }, 3400);
+}
+
+function useHint() {
+  if (state.locked || state.hintsLeft <= 0) return;
+  var remainHubs = state.hubs.filter(function (h) { return !h.cleared && h.remaining > 0; });
+  if (!remainHubs.length) return;
+  var hub = remainHubs[Math.floor(Math.random() * remainHubs.length)];
+  var synText = null;
+  hub.syns.forEach(function (s) {
+    if (synText) return;
+    state.cards.forEach(function (c) {
+      if (c.kind === 'syn' && c.text === s && c.el && !c.el.classList.contains('matched')) synText = s;
+    });
+  });
+  if (!synText) return;
+  hub.el.classList.add('glow');
+  state.cards.forEach(function (c) {
+    if (c.kind === 'syn' && c.text === synText) {
+      c.el.classList.add('glow');
+      setTimeout(function () { c.el.classList.remove('glow'); }, 900);
+    }
+  });
+  setTimeout(function () { hub.el.classList.remove('glow'); }, 900);
+  state.hintsLeft--;
+  var btn = document.getElementById('btn-hint');
+  btn.textContent = '提示 ×' + state.hintsLeft;
+  if (state.hintsLeft <= 0) btn.disabled = true;
+}
+
+/* ============================================================
+   结算
+   ============================================================ */
+function endLevel(win) {
+  state.locked = true;
+  if (state.endTimer) { clearTimeout(state.endTimer); state.endTimer = null; }
+  var lv = state.reviewLevel || LEVELS[state.level];
+  var limit = lv.time * 1000;
+  var remaining = win ? Math.max(0, state.deadline - Date.now()) : 0;
+
+  if (!win) {
+    state.hubs.forEach(function (h) { if (!h.cleared) addWrong({ kind: 'hub', text: h.text }); });
+  }
+
+  var stars = state.reviewLevel ? 0 : starsFor(state.level, state.wrongCount, remaining, limit, !win);
+  if (win && !state.reviewLevel) {
+    progress.stars[state.level] = Math.max(progress.stars[state.level] || 0, stars);
+    if (progress.done.indexOf(state.level) === -1) progress.done.push(state.level);
+    progress.done.sort(function (a, b) { return a - b; });
+    progress.seenWords += state.correctCount * 2;
+  }
+  if (win && state.reviewLevel) progress.seenWords += state.correctCount * 2;
+  saveProgress();
+
+  document.getElementById('result-caps').textContent = state.reviewLevel ? 'REVIEW ROUND' : 'LEVEL ' + pad2(state.level + 1);
+  document.getElementById('result-title').textContent = win ? '通关！' : '时间到';
+  document.getElementById('result-sub').textContent = win
+    ? '用时 ' + fmtTime(limit - remaining) + ' · 正确率 ' + accText()
+    : '棋盘还没清空，别灰心，再来一次';
+
+  var starsEl = document.getElementById('result-stars');
+  starsEl.innerHTML = '';
+  for (var i = 1; i <= 3; i++) {
+    var sp = document.createElement('span');
+    sp.className = 'star' + (i <= stars ? ' on' : '');
+    sp.textContent = '★';
+    starsEl.appendChild(sp);
+  }
+
+  document.getElementById('result-time').textContent = win ? fmtTime(limit - remaining) : '--';
+  document.getElementById('result-acc').textContent = accText();
+  document.getElementById('result-combo').textContent = state.maxCombo;
+
+  var wrongEl = document.getElementById('result-wrong');
+  var wrongChips = document.getElementById('result-wrong-chips');
+  wrongChips.innerHTML = '';
+  var wrongWords = collectLevelWrong(lv);
+  if (wrongWords.length) {
+    wrongEl.style.display = 'block';
+    wrongWords.forEach(function (w) {
+      var chip = document.createElement('span');
+      chip.className = 'wrong-chip';
+      chip.textContent = w;
+      wrongChips.appendChild(chip);
+    });
+  } else {
+    wrongEl.style.display = 'none';
+  }
+
+  var nextBtn = document.getElementById('btn-next');
+  if (state.reviewLevel || state.level >= LEVELS.length - 1) {
+    nextBtn.textContent = '返回关卡';
+  } else {
+    nextBtn.textContent = '下一关';
+  }
+
+  if (win) { sfxWin(); vibrate([30, 40, 30]); }
+  go('result');
+}
+
+function accText() {
+  var total = state.correctCount + state.wrongCount;
+  if (!total) return '--';
+  return Math.round(state.correctCount / total * 100) + '%';
+}
+
+function collectLevelWrong(lv) {
+  var found = [];
+  lv.groups.forEach(function (g) {
+    if (progress.wrong.indexOf(g.h) !== -1 && found.indexOf(g.h) === -1) found.push(g.h);
+  });
+  return found;
+}
+
+/* ============================================================
+   错题本
+   ============================================================ */
+function renderWrongModal() {
+  var list = document.getElementById('wrong-list');
+  list.innerHTML = '';
+  if (!progress.wrong.length) {
+    list.innerHTML = '<div class="modal-empty">还没有错词，继续保持 ✦</div>';
+    document.getElementById('btn-review-wrong').style.display = 'none';
+    return;
+  }
+  document.getElementById('btn-review-wrong').style.display = 'inline-flex';
+  progress.wrong.forEach(function (h) {
+    if (!WORDS[h]) return;
+    var item = document.createElement('div');
+    item.className = 'modal-item';
+    item.innerHTML = '<b>' + h + '</b><span>' + WORDS[h].zh + '</span><span class="syn-chip">' + WORDS[h].syns[0] + '</span>';
+    list.appendChild(item);
+  });
+}
+
+function startReviewWrong() {
+  var w = progress.wrong.filter(function (h) { return WORDS[h]; }).slice(0, 6);
+  if (!w.length) return;
+  var groups = w.map(function (h) { return { h: h, syns: [WORDS[h].syns[0]] }; });
+  closeWrongModal();
+  startLevel(-1, { name: '错词复习', time: 60, chapter: 0, showZh: false, hints: 2, glow: false, groups: groups });
+}
+
+function openWrongModal() {
+  renderWrongModal();
+  document.getElementById('modal-wrong').classList.add('active');
+}
+function closeWrongModal() {
+  document.getElementById('modal-wrong').classList.remove('active');
+}
+
+/* ============================================================
+   事件绑定
+   ============================================================ */
+document.getElementById('btn-back').addEventListener('click', function () {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+  if (state.endTimer) { clearTimeout(state.endTimer); state.endTimer = null; }
+  go('home');
+});
+
+document.getElementById('btn-hint').addEventListener('click', useHint);
+
+document.getElementById('btn-retry').addEventListener('click', function () {
+  if (state.reviewLevel) startLevel(-1, state.reviewLevel);
+  else startLevel(state.level);
+});
+
+document.getElementById('btn-next').addEventListener('click', function () {
+  if (state.reviewLevel || state.level >= LEVELS.length - 1) go('home');
+  else startLevel(state.level + 1);
+});
+
+document.getElementById('btn-wrongbook').addEventListener('click', openWrongModal);
+document.getElementById('btn-close-wrong').addEventListener('click', closeWrongModal);
+document.getElementById('btn-review-wrong').addEventListener('click', startReviewWrong);
+document.getElementById('modal-wrong').addEventListener('click', function (e) {
+  if (e.target === this) closeWrongModal();
+});
+
+function toggleSound(btn) {
+  state.soundOn = !state.soundOn;
+  btn.textContent = '音效：' + (state.soundOn ? '开' : '关');
+  if (state.soundOn) { ensureAudio(); tone(880, 0.12); }
+}
+document.getElementById('btn-sound').addEventListener('click', function () { toggleSound(this); });
+document.getElementById('btn-sound-play').addEventListener('click', function () {
+  state.soundOn = !state.soundOn;
+  this.textContent = state.soundOn ? '♪' : '♪̶';
+  if (state.soundOn) { ensureAudio(); tone(880, 0.12); }
+  document.getElementById('btn-sound').textContent = '音效：' + (state.soundOn ? '开' : '关');
+});
+
+document.getElementById('btn-reset').addEventListener('click', function () {
+  if (window.confirm('确定清空全部进度与错题本吗？')) {
+    progress = { stars: {}, done: [], wrong: [], seenWords: 0 };
+    saveProgress();
+    renderHome();
+  }
+});
+
+document.getElementById('toast').addEventListener('click', function () {
+  this.classList.remove('show');
+});
+
+window.APP_DATA = { WORDS: WORDS, LEVELS: LEVELS, CHAPTERS: CHAPTERS };
+window.__debug = { state: state, progress: progress };
+
+renderHome();
+
+</script>
+</body>
+</html>
